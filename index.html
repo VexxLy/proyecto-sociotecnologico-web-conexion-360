@@ -91,6 +91,7 @@ nav.vistas a[aria-current="page"]{border-bottom-color:var(--sun); color:var(--su
 main{padding-bottom:4rem}
 .vista[hidden]{display:none}
 .entrada{color:var(--muted); font-size:1.05rem}
+.causa{display:block; margin-top:.3rem; color:var(--muted); font-size:.85em; line-height:1.35}
 .nota{border-left:4px solid var(--sun); background:var(--surface); padding:.8rem 1rem; margin:1rem 0; max-width:78ch; font-size:.95rem}
 .nota p{margin:.2rem 0}
 .codigo{display:inline-block; background:var(--sun); color:var(--sun-ink); font-weight:700; font-size:.85rem; padding:.1rem .5rem; border-radius:4px; margin-right:.5rem; vertical-align:.15em; font-family:"Public Sans",sans-serif}
@@ -689,7 +690,7 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
     </div>
 
     <h3 id="s1">Clasificación de los problemas actuales</h3>
-    <p>En ITIL 4, un <b>incidente</b> es una interrupción no planificada de un servicio o una reducción de su calidad, y un <b>problema</b> es la causa, real o potencial, de uno o más incidentes.</p>
+    <p>En ITIL 4, un <b>incidente</b> es una interrupción no planificada de un servicio o una reducción de su calidad, y un <b>problema</b> es la causa, real o potencial, de uno o más incidentes. Por eso cada problema lleva su causa raíz y cada incidente indica de qué problema es síntoma.</p>
     <div id="t-clasif"></div>
 
     <h3 id="s2">Problemas futuros al recibir los equipos del convenio</h3>
@@ -712,7 +713,7 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
     </div>
 
     <h3 id="s4">Estadísticas de los servicios</h3>
-    <p>Diez medidas para que el soporte no se detenga, cada una con su indicador.</p>
+    <p>Diez medidas para que el soporte no se detenga. Cada una tiene su indicador, el valor de hoy y la meta con su plazo. Los datos salen de GLPI, la mesa de ayuda que se propone.</p>
     <div id="t-medidas"></div>
 
     <h4>Cómo se recolecta cada dato</h4>
@@ -720,7 +721,7 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
 
     <h4>Situación actual frente a la meta</h4>
     <div class="grafica" id="grafica"></div>
-    <div class="nota"><p>Línea base: el registro de equipos en la mesa de ayuda, los tickets, los enlaces locales y el SLA parten de 0 % porque hoy no existen. Equipos en buen estado: 22 de 40. La satisfacción y la resolución en el primer contacto se ubican en 40 % por el volumen de quejas del personal; la primera medición con la mesa de ayuda fijará el valor definitivo.</p></div>
+    <div class="nota"><p>Línea base: el registro de equipos en GLPI, los tickets, los enlaces locales y el SLA parten de 0 % porque hoy no existen. Equipos en buen estado: 22 de 40. La satisfacción y la resolución en el primer contacto se ubican en 40 % por el volumen de quejas del personal; la primera medición con la mesa de ayuda fijará el valor definitivo.</p></div>
 
     <h3 id="s5">Infografía: ITIL, COBIT e ISO 20000</h3>
     <div class="info">
@@ -1064,9 +1065,13 @@ const EQUIPO = {
         { codigo: 'HT-03', habilidad: 'Diagnóstico de hardware y evaluación de obsolescencia', nivel: 'Avanzado',
           evidencia: 'Estadísticas del inventario y criterios de obsolescencia', enlace: 'diagnostico/estadisticas',
           caso: '18 de 40 equipos obsoletos o con fallas recurrentes' },
-        { codigo: 'HT-06', habilidad: 'Administración de una mesa de ayuda', nivel: 'Intermedio',
+        { codigo: 'HT-06', habilidad: 'Manejo de GLPI: registro, clasificación y seguimiento de tickets', nivel: 'Intermedio',
           evidencia: 'Propuesta de mesa de ayuda y flujo de atención', enlace: 'soporte/s6',
-          caso: 'Las fallas se atienden por teléfono y no queda ningún registro' }
+          captura: '',  /* enlace a la captura del ticket creado en GLPI */
+          caso: 'Las fallas se atienden por teléfono y no queda ningún registro' },
+        { codigo: 'HT-07', habilidad: 'Planificación del despliegue de equipos nuevos', nivel: 'Básico',
+          evidencia: 'Problemas futuros al recibir los equipos del convenio', enlace: 'soporte/s2',
+          caso: 'Convenio firmado sin plan de implementación' }
       ],
       blandas: [
         { codigo: 'HB-05', habilidad: 'Comunicación clara con personas no técnicas',
@@ -1080,7 +1085,11 @@ const EQUIPO = {
         { codigo: 'HB-06', habilidad: 'Trabajo en equipo',
           situacion: 'Se repartió el levantamiento con su compañera: él revisó la sede de Caracas y ella coordinó a distancia con las tres sucursales.',
           evidencia: 'Resumen por sede del inventario', enlace: 'diagnostico/ficha',
-          caso: 'Departamento de dos personas para cuatro sedes' }
+          caso: 'Departamento de dos personas para cuatro sedes' },
+        { codigo: 'HB-04', habilidad: 'Autorregulación',
+          situacion: 'En Caracas, durante el levantamiento, tres trabajadores le pidieron ayuda al mismo tiempo; los anotó en orden y los atendió uno por uno sin alterarse.',
+          evidencia: 'Resumen por sede del inventario', enlace: 'diagnostico/ficha',
+          caso: 'Un solo técnico recibe las llamadas de toda la organización' }
       ]
     },
     {
@@ -1092,6 +1101,9 @@ const EQUIPO = {
         { codigo: 'HT-02', habilidad: 'Administración de sistemas operativos y control de cambios', nivel: 'Intermedio',
           evidencia: 'Medida de control de cambios en las estadísticas del servicio', enlace: 'soporte/s4',
           caso: '6 equipos con programas instalados por el usuario y 24 sin Windows 11' },
+        { codigo: 'HT-05', habilidad: 'Planes de contingencia: equipo de respaldo y enlace local', nivel: 'Básico',
+          evidencia: 'Medidas 6 y 7 de las estadísticas del servicio', enlace: 'soporte/s4',
+          caso: 'Sede detenida cuando la falla no se resuelve a distancia' },
         { codigo: 'HT-08', habilidad: 'Documentación técnica y guías para usuarios', nivel: 'Avanzado',
           evidencia: 'Decálogo del soporte y flujo de atención propuesto', enlace: 'habilidades/b3',
           caso: 'Usuarios que improvisan sus propias soluciones' }
@@ -1108,7 +1120,11 @@ const EQUIPO = {
         { codigo: 'HB-03', habilidad: 'Asertividad y manejo de conflictos',
           situacion: 'Con los usuarios que habían actualizado sus equipos por su cuenta explicó el riesgo sin culparlos y les pidió avisar antes de instalar algo.',
           evidencia: 'Cifras del inventario', enlace: 'diagnostico/estadisticas',
-          caso: 'Usuarios que actualizaron software por su cuenta' }
+          caso: 'Usuarios que actualizaron software por su cuenta' },
+        { codigo: 'HB-09', habilidad: 'Paciencia',
+          situacion: 'La coordinadora de Porlamar preguntó tres veces por teléfono qué se iba a revisar en la visita; Paola le respondió cada vez con calma y al final le envió el resumen por escrito.',
+          evidencia: 'Resumen por sede del inventario', enlace: 'diagnostico/ficha',
+          caso: 'Usuario que llama varias veces el mismo día para preguntar por su caso' }
       ]
     }
   ]
@@ -1361,7 +1377,9 @@ const A1 = [
   ['Sede detenida cuando la falla no se resuelve a distancia', 'Planes de contingencia: equipos de respaldo, copias de seguridad y enlace local capacitado', 'La sede debe seguir trabajando mientras llega la solución definitiva.', 'ITIL 4 (gestión de la continuidad); COBIT DSS04; ISO/IEC 20000-1'],
   ['Fallas atendidas por llamada, sin registro', 'Implementación y administración de una mesa de ayuda (tickets, categorías y prioridades)', 'Sin registro no hay seguimiento, prioridades ni estadísticas.', 'ITIL 4 (gestión de incidentes); ISO/IEC 20000-1 (información documentada)'],
   ['Convenio firmado sin plan de implementación', 'Planificación de despliegues: recepción, imagen estándar, configuración y distribución', 'Para que los equipos nuevos lleguen configurados igual y no repitan el desorden actual.', 'ITIL 4 (gestión de despliegues); COBIT BAI11'],
-  ['Dos personas para cuatro sedes', 'Documentación técnica y automatización: base de conocimiento y guías de autoservicio', 'Permite que los usuarios resuelvan lo simple y libera tiempo del técnico.', 'ITIL 4 (gestión del conocimiento); COBIT BAI08']
+  ['Dos personas para cuatro sedes', 'Documentación técnica y automatización: base de conocimiento y guías de autoservicio', 'Permite que los usuarios resuelvan lo simple y libera tiempo del técnico.', 'ITIL 4 (gestión del conocimiento); COBIT BAI08'],
+  ['6 equipos con programas instalados por el usuario y sin protección', 'Seguridad informática básica: antivirus, cuentas de usuario sin permisos de administrador y parches de seguridad', 'Un programa instalado sin control puede traer virus o dañar el sistema y afectar a los demás equipos de la sede.', 'ITIL 4 (gestión de la seguridad de la información); COBIT DSS05'],
+  ['Archivos de trabajo guardados en los 14 equipos que se van a reemplazar', 'Respaldo y migración de datos: copias de seguridad y traslado de archivos y perfiles al equipo nuevo', 'Los archivos de planes, reservas y beneficiarios tienen que pasar completos del equipo viejo al nuevo.', 'ITIL 4 (gestión de la continuidad del servicio); COBIT DSS04']
 ];
 
 const B1 = [
@@ -1372,7 +1390,9 @@ const B1 = [
   ['Presidente presionado por las quejas y el presupuesto', 'Comunicación clara con personas no técnicas', 'El ingeniero presenta el plan en una página, con fechas, riesgos y costos, sin jerga.', 'SayIT: comunicar sin jerga'],
   ['Departamento de dos personas para cuatro sedes', 'Trabajo en equipo', 'Jefe y técnico se reúnen diez minutos al iniciar el día para repartir los casos y se cubren entre sí.', 'Goleman: habilidades sociales (colaboración); SayIT'],
   ['Trabajadores que se llevaron equipos en cuarentena', 'Tacto y generación de confianza', 'Durante el inventario se pregunta sin acusar: “estamos actualizando el registro para darle mejor soporte”.', 'Riggio: control social; Goleman: empatía'],
-  ['Empresa del convenio que no participa en la gestión interna', 'Negociación', 'Se acuerdan por escrito, en tono cordial, las fechas de entrega, las garantías y la persona de contacto.', 'Goleman: habilidades sociales (influencia)']
+  ['Empresa del convenio que no participa en la gestión interna', 'Negociación', 'Se acuerdan por escrito, en tono cordial, las fechas de entrega, las garantías y la persona de contacto.', 'Goleman: habilidades sociales (influencia)'],
+  ['Usuario que llama varias veces el mismo día para preguntar por su caso', 'Paciencia', 'Responde cada llamada con el mismo tono, le dice en qué punto va su caso y acuerda una hora para volver a llamarlo.', 'Goleman: autorregulación'],
+  ['Trabajadores que temen perder sus archivos o su forma de trabajar con el equipo nuevo', 'Adaptabilidad y acompañamiento en el cambio', 'Le explica antes del cambio qué pasará con sus archivos, le muestra que quedaron respaldados y lo acompaña el primer día.', 'SayIT: adaptarse a los cambios; Goleman: empatía']
 ];
 
 const DECALOGO = [
@@ -1389,100 +1409,103 @@ const DECALOGO = [
 ];
 
 const INC = '<span class="pill p-alto">Incidente</span>', PRO = '<span class="pill p-medio">Problema</span>';
+const raiz = c => PRO + '<small class="causa">Causa raíz: ' + c + '</small>';
+const sintoma = c => INC + '<small class="causa">Síntoma de: ' + c + '</small>';
 const CLASIF = [
-  ['No existe un inventario actualizado', PRO, 'Proceso', 'No se pueden planificar los reemplazos ni la distribución del convenio.'],
-  ['Equipos trasladados en cuarentena sin registro', PRO, 'Proceso', 'Se desconoce la ubicación y el responsable de cada equipo; riesgo de pérdida.'],
-  ['Actualizaciones de software hechas por los usuarios', PRO, 'Proceso', 'Es la causa raíz de incompatibilidades que se repiten.'],
-  ['Incompatibilidades y fallas tras una actualización', INC, 'Técnico', 'El trabajador no puede usar sus programas; aumentan las llamadas.'],
-  ['18 de 40 equipos obsoletos', PRO, 'Técnico', 'Baja productividad y fallas recurrentes en casi la mitad de los puestos.'],
-  ['Un equipo obsoleto se bloquea y detiene a un usuario', INC, 'Técnico', 'Trabajo interrumpido y atención al público demorada.'],
-  ['Las sucursales dependen del soporte remoto de dos personas', PRO, 'Proceso', 'Punto único de falla para tres sedes.'],
-  ['Falla que no se resuelve a distancia y detiene la sede', INC, 'Técnico', 'Actividades paralizadas y planes vacacionales sin gestionar.'],
-  ['Dos personas para cuatro sedes, sin presupuesto', PRO, 'Proceso', 'Sobrecarga, tiempos de espera largos y desgaste del personal.'],
-  ['Convenio firmado sin plan de implementación', PRO, 'Proceso', 'Riesgo de que los equipos nuevos repitan el desorden actual.'],
-  ['No hay registro ni canal formal de fallas', PRO, 'Proceso', 'Sin seguimiento ni estadísticas para decidir.'],
-  ['Las sedes del interior se sienten desatendidas', PRO, 'Comunicación', 'Se pierde la confianza en el Departamento de Tecnología.'],
-  ['Trabajadores que improvisan sus propias soluciones', PRO, 'Comunicación', 'Más fallas y riesgos de seguridad.']
+  ['No existe un inventario actualizado', raiz('nadie tiene asignado mantenerlo y no hay un procedimiento de altas y bajas'), 'Proceso', 'No se pueden planificar los reemplazos ni la distribución del convenio.'],
+  ['Equipos trasladados en cuarentena sin registro', raiz('los traslados se hicieron sin autorización ni registro'), 'Proceso', 'Se desconoce la ubicación y el responsable de cada equipo; riesgo de pérdida.'],
+  ['Actualizaciones de software hechas por los usuarios', raiz('los usuarios tienen permisos de administrador y no hay una norma de cambios'), 'Proceso', 'Generan incompatibilidades que se repiten.'],
+  ['Incompatibilidades y fallas tras una actualización', sintoma('las actualizaciones hechas por los usuarios'), 'Técnico', 'El trabajador no puede usar sus programas; aumentan las llamadas.'],
+  ['18 de 40 equipos obsoletos', raiz('falta de mantenimiento preventivo y equipos con muchos años de uso'), 'Técnico', 'Los trabajadores no pueden hacer bien la contratación de servicios ni la atención de los planes.'],
+  ['Un equipo obsoleto se bloquea y detiene a un usuario', sintoma('los equipos obsoletos'), 'Técnico', 'Trabajo interrumpido y atención al público demorada.'],
+  ['Las sucursales dependen del soporte remoto de dos personas', raiz('no hay personal ni un enlace capacitado en las sedes del interior'), 'Proceso', 'Punto único de falla para tres sedes.'],
+  ['Falla que no se resuelve a distancia y detiene la sede', sintoma('la dependencia del soporte remoto'), 'Técnico', 'Actividades paralizadas y planes vacacionales sin gestionar.'],
+  ['Dos personas para cuatro sedes, sin presupuesto', raiz('presupuesto limitado para contratar'), 'Proceso', 'Sobrecarga, tiempos de espera largos y desgaste del personal.'],
+  ['Convenio firmado sin plan de implementación', raiz('no se asignó un responsable ni un cronograma'), 'Proceso', 'Riesgo de que los equipos nuevos repitan el desorden actual.'],
+  ['No hay registro ni canal formal de fallas', raiz('no existe una mesa de ayuda'), 'Proceso', 'Sin seguimiento ni estadísticas para decidir.'],
+  ['Las sedes del interior se sienten desatendidas', raiz('no hay comunicación periódica con las sucursales'), 'Comunicación', 'Se pierde la confianza en el Departamento de Tecnología.'],
+  ['Trabajadores que improvisan sus propias soluciones', raiz('no reciben respuesta a tiempo ni tienen guías de autoservicio'), 'Comunicación', 'Más fallas y riesgos de seguridad.']
 ];
 
 const FUTUROS = [
-  ['Equipos nuevos entregados sin registrarse en el inventario', PRO, 'Proceso', 'Se repite la pérdida de control sobre los activos.'],
-  ['Programas actuales incompatibles con el sistema operativo nuevo', PRO, 'Técnico', 'Áreas que no pueden usar sus herramientas de trabajo.'],
-  ['Pérdida de archivos al pasar los datos del equipo viejo al nuevo', INC, 'Técnico', 'Información de planes y beneficiarios perdida.'],
-  ['Impresoras y escáneres que no funcionan con los equipos nuevos', INC, 'Técnico', 'No se pueden emitir documentos ni constancias.'],
-  ['Equipos que llegan dañados o incompletos a las sucursales', INC, 'Proceso', 'Puestos sin equipo y reclamos a la empresa aliada.'],
-  ['Cada equipo configurado de forma distinta', PRO, 'Proceso', 'Soporte más lento y fallas difíciles de reproducir.'],
-  ['Usuarios que no saben usar el sistema nuevo', PRO, 'Comunicación', 'Aumentan las llamadas y baja la productividad las primeras semanas.'],
-  ['Licencias de software insuficientes o sin activar', PRO, 'Proceso', 'Programas bloqueados y riesgo legal.'],
-  ['Puntos de red o instalación eléctrica insuficientes en las sedes', PRO, 'Técnico', 'Equipos nuevos que no se pueden conectar o se dañan.'],
-  ['Equipo nuevo con falla de fábrica y sin procedimiento de garantía', INC, 'Proceso', 'Equipo detenido durante semanas.'],
-  ['Equipos viejos retirados sin borrar su información', PRO, 'Proceso', 'Exposición de datos de trabajadores y beneficiarios.'],
-  ['Desacuerdos sobre a quién le toca equipo nuevo', PRO, 'Comunicación', 'Malestar entre áreas y quejas a la Presidencia.']
+  ['Equipos nuevos entregados sin registrarse en el inventario', raiz('el registro no forma parte del acta de entrega'), 'Proceso', 'Se repite la pérdida de control sobre los activos.'],
+  ['Programas actuales incompatibles con el sistema operativo nuevo', raiz('los programas no se prueban antes de la entrega'), 'Técnico', 'Áreas que no pueden usar sus herramientas de trabajo.'],
+  ['Pérdida de archivos al pasar los datos del equipo viejo al nuevo', sintoma('una migración hecha sin respaldo previo'), 'Técnico', 'Información de planes y beneficiarios perdida.'],
+  ['Impresoras y escáneres que no funcionan con los equipos nuevos', sintoma('controladores que no se probaron con el sistema nuevo'), 'Técnico', 'No se pueden emitir documentos ni constancias.'],
+  ['Equipos que llegan dañados o incompletos a las sucursales', sintoma('un traslado sin embalaje ni revisión al recibir'), 'Proceso', 'Puestos sin equipo y reclamos a la empresa aliada.'],
+  ['Cada equipo configurado de forma distinta', raiz('no existe una imagen estándar de instalación'), 'Proceso', 'Soporte más lento y fallas difíciles de reproducir.'],
+  ['Usuarios que no saben usar el sistema nuevo', raiz('no se planificó una capacitación'), 'Comunicación', 'Aumentan las llamadas y baja la productividad las primeras semanas.'],
+  ['Licencias de software insuficientes o sin activar', raiz('el convenio no especifica las licencias'), 'Proceso', 'Programas bloqueados y riesgo legal.'],
+  ['Puntos de red o instalación eléctrica insuficientes en las sedes', raiz('las instalaciones no se evaluaron antes de la entrega'), 'Técnico', 'Equipos nuevos que no se pueden conectar o se dañan.'],
+  ['Equipo nuevo con falla de fábrica y sin procedimiento de garantía', sintoma('una garantía que no quedó documentada en el convenio'), 'Proceso', 'Equipo detenido durante semanas.'],
+  ['Equipos viejos retirados sin borrar su información', raiz('no hay un procedimiento de baja de equipos'), 'Proceso', 'Exposición de datos de trabajadores y beneficiarios.'],
+  ['Desacuerdos sobre a quién le toca equipo nuevo', raiz('no hay criterios publicados para asignar los equipos'), 'Comunicación', 'Malestar entre áreas y quejas a la Presidencia.']
 ];
 
 const C = '<span class="pill p-crit">Crítico</span>', A = '<span class="pill p-alto">Alto</span>', M = '<span class="pill p-medio">Medio</span>', B = '<span class="pill p-bajo">Bajo</span>';
 const JEFE = 'Jefe del Departamento de Tecnología', SEMANAL = 'Jefe del Departamento, en la revisión semanal';
 const SLA = {
   'Hardware': [
-    [C, 'Sede completa o equipo compartido (6 o más usuarios)', 'Alta', '15 minutos', '8 horas, con equipo de respaldo', JEFE + ' y luego Presidencia'],
-    [A, '3 a 5 usuarios', 'Alta', '30 minutos', '2 días', JEFE],
-    [M, '1 o 2 usuarios sin alternativa', 'Intermedia', '2 horas', '3 días', JEFE],
-    [B, '1 usuario con alternativa', 'Baja', '1 día', '5 días', SEMANAL]
+    ['Se daña el equipo de inscripciones que usa toda la sede', C, 'Sede completa o equipo compartido (6 o más usuarios)', 'Alta', '15 minutos', '8 horas, con equipo de respaldo', JEFE + ' y luego Presidencia'],
+    ['La impresora del área de planes vacacionales deja de funcionar', A, '3 a 5 usuarios', 'Alta', '30 minutos', '2 días', JEFE],
+    ['Un equipo obsoleto se apaga solo varias veces al día', M, '1 o 2 usuarios sin alternativa', 'Intermedia', '2 horas', '3 días', JEFE],
+    ['Mouse o teclado dañado', B, '1 usuario con alternativa', 'Baja', '1 día', '5 días', SEMANAL]
   ],
   'Software': [
-    [C, 'Sistema usado por toda una sede (6 o más usuarios)', 'Alta', '15 minutos', '4 horas', JEFE + ' y luego Presidencia'],
-    [A, '3 a 5 usuarios', 'Alta', '30 minutos', '8 horas', JEFE],
-    [M, '1 o 2 usuarios', 'Intermedia', '2 horas', '2 días', JEFE],
-    [B, '1 usuario (duda o solicitud)', 'Baja', '1 día', '5 días', SEMANAL]
+    ['El sistema de reservas no abre en ningún equipo de la sede', C, 'Sistema usado por toda una sede (6 o más usuarios)', 'Alta', '15 minutos', '4 horas', JEFE + ' y luego Presidencia'],
+    ['Una actualización hecha por un usuario dañó el programa de facturación de un área', A, '3 a 5 usuarios', 'Alta', '30 minutos', '8 horas', JEFE],
+    ['El paquete de oficina no abre los documentos en un equipo', M, '1 o 2 usuarios', 'Intermedia', '2 horas', '2 días', JEFE],
+    ['Solicitud de instalar un programa o duda de uso', B, '1 usuario (duda o solicitud)', 'Baja', '1 día', '5 días', SEMANAL]
   ],
   'Redes y conectividad': [
-    [C, 'Sede completa sin conexión (6 o más usuarios)', 'Alta', '15 minutos', '4 horas', JEFE + ', proveedor de Internet y Presidencia'],
-    [A, 'Un piso o área sin red (3 a 5 usuarios)', 'Alta', '30 minutos', '8 horas', JEFE + ' y proveedor de Internet'],
-    [M, '1 o 2 usuarios con conexión intermitente', 'Intermedia', '2 horas', '2 días', JEFE],
-    [B, '1 usuario con lentitud ocasional', 'Baja', '1 día', '5 días', SEMANAL]
+    ['Se cae el Internet de toda una sede', C, 'Sede completa sin conexión (6 o más usuarios)', 'Alta', '15 minutos', '4 horas', JEFE + ', proveedor de Internet y Presidencia'],
+    ['Un switch dañado deja sin red a un área', A, 'Un área sin red (3 a 5 usuarios)', 'Alta', '30 minutos', '8 horas', JEFE + ' y proveedor de Internet'],
+    ['Un cable de red dañado da conexión intermitente', M, '1 o 2 usuarios con conexión intermitente', 'Intermedia', '2 horas', '2 días', JEFE],
+    ['Lentitud ocasional al navegar', B, '1 usuario con lentitud ocasional', 'Baja', '1 día', '5 días', SEMANAL]
   ],
   'Soporte remoto': [
-    [C, 'Sucursal detenida (6 usuarios)', 'Alta', '15 minutos', '2 horas a distancia; si no, enlace local o visita en 24 horas', JEFE + ' y Presidencia, que autoriza el traslado'],
-    [A, '3 a 5 usuarios de una sucursal', 'Alta', '30 minutos', '8 horas', JEFE],
-    [M, '1 o 2 usuarios de una sucursal', 'Intermedia', '2 horas', '2 días', JEFE],
-    [B, '1 usuario (consulta)', 'Baja', '1 día', '5 días', SEMANAL]
+    ['Sucursal detenida y el acceso remoto no conecta', C, 'Sucursal detenida (6 usuarios)', 'Alta', '15 minutos', '2 horas a distancia; si no, enlace local o visita en 24 horas', JEFE + ' y Presidencia, que autoriza el traslado'],
+    ['Varios usuarios de una sucursal no pueden entrar a su correo', A, '3 a 5 usuarios de una sucursal', 'Alta', '30 minutos', '8 horas', JEFE],
+    ['Un usuario de Mérida no puede imprimir desde su equipo', M, '1 o 2 usuarios de una sucursal', 'Intermedia', '2 horas', '2 días', JEFE],
+    ['Un usuario de Coro pregunta cómo guardar un archivo en la carpeta compartida', B, '1 usuario (consulta)', 'Baja', '1 día', '5 días', SEMANAL]
   ]
 };
 
 const MEDIDAS = [
-  ['1. Levantar y mantener el inventario de equipos', 'Inventario desactualizado', '% de equipos con ubicación y responsable registrados', '100 %', 'Inventario de la mesa de ayuda'],
-  ['2. Registrar toda falla como ticket', 'Fallas atendidas por llamada, sin registro', '% de solicitudes registradas', '95 %', 'Mesa de ayuda'],
-  ['3. Aplicar el SLA por prioridad', 'Demoras y sedes desatendidas', '% de tickets resueltos dentro del SLA', '85 %', 'Reporte de la mesa de ayuda'],
-  ['4. Norma de control de cambios: solo Tecnología instala o actualiza', 'Actualizaciones sin coordinación', 'Cambios de software no autorizados por mes', '0', 'Registro de cambios y revisión de equipos'],
-  ['5. Reemplazar equipos obsoletos con el convenio', '18 de 40 equipos obsoletos', '% de equipos obsoletos o con fallas recurrentes', 'De 45 % a 10 % o menos', 'Inventario'],
-  ['6. Formar un enlace local en cada sucursal', 'Dependencia total del soporte remoto', 'Sucursales con enlace capacitado', '3 de 3', 'Registro de capacitación'],
-  ['7. Dejar un equipo de respaldo por sede', 'Sede detenida cuando falla el soporte remoto', 'Horas de paralización de sede por mes', '2 horas o menos', 'Tickets críticos'],
-  ['8. Crear guías de autoservicio para fallas frecuentes', 'Dos personas para cuatro sedes', '% de casos resueltos en el primer contacto', '70 %', 'Mesa de ayuda'],
-  ['9. Encuesta de satisfacción al cerrar cada caso', 'Quejas y usuarios frustrados', '% de usuarios satisfechos', '85 %', 'Formulario de encuesta'],
-  ['10. Plan de implementación del convenio con configuración estándar', 'Convenio sin plan', '% de equipos nuevos entregados configurados y registrados', '100 %', 'Actas de entrega e inventario']
+  ['1. Levantar y mantener el inventario de equipos', 'Equipos sin control tras la cuarentena (8 trasladados)', '% de equipos registrados en GLPI con ubicación y responsable', '0 %', '100 % en 3 meses', 'Registro de GLPI (inventario)'],
+  ['2. Registrar toda falla como ticket', 'Fallas atendidas por llamada, sin registro', '% de solicitudes registradas como ticket', '0 %', '95 % en 2 meses', 'Registro de GLPI (tickets)'],
+  ['3. Aplicar el SLA por prioridad', 'Demoras y sedes desatendidas', '% de tickets resueltos dentro del SLA', '0 % (no hay SLA)', '85 % en 6 meses', 'Reporte de tiempos de GLPI'],
+  ['4. Norma de control de cambios: solo Tecnología instala o actualiza', 'Actualizaciones sin coordinación', 'Cambios de software no autorizados por mes', '6 equipos con programas del usuario', '0 por mes desde el segundo mes', 'Inventario de software de GLPI y registro de cambios'],
+  ['5. Reemplazar equipos obsoletos con el convenio', '18 de 40 equipos obsoletos o con fallas', '% de equipos obsoletos o con fallas recurrentes', '45 %', '10 % o menos al cerrar las entregas', 'Registro de GLPI (inventario)'],
+  ['6. Formar un enlace local en cada sucursal', 'Dependencia total del soporte remoto', 'Sucursales con enlace capacitado', '0 de 3', '3 de 3 en 4 meses', 'Hoja de control de capacitación'],
+  ['7. Dejar un equipo de respaldo por sede', 'Sede detenida cuando falla el soporte remoto', 'Horas de paralización de sede por mes', 'Sin registro', '2 horas o menos en 6 meses', 'Tickets críticos de GLPI'],
+  ['8. Crear guías de autoservicio para fallas frecuentes', 'Dos personas para cuatro sedes', '% de casos resueltos en el primer contacto', '40 % (estimado)', '70 % en 6 meses', 'Reporte de GLPI'],
+  ['9. Encuesta de satisfacción al cerrar cada caso', 'Quejas y usuarios frustrados', '% de usuarios satisfechos', '40 % (estimado)', '85 % en 6 meses', 'Encuestas de satisfacción de GLPI'],
+  ['10. Plan de implementación del convenio con configuración estándar', 'Convenio sin plan', '% de equipos nuevos entregados configurados y registrados', '0 %', '100 % en cada entrega', 'Actas de entrega y registro de GLPI']
 ];
 
 const RECOLECCION = [
-  'El técnico registra cada equipo durante el levantamiento inicial, con apoyo del enlace de cada sucursal. El jefe revisa el porcentaje el último viernes de cada mes en el reporte de inventario.',
-  'El técnico abre un ticket por cada llamada o mensaje en el momento en que lo recibe. Cada semana, el jefe compara los tickets abiertos con las llamadas recibidas.',
-  'La mesa de ayuda calcula sola el tiempo entre la apertura y el cierre de cada ticket. El jefe descarga el reporte cada lunes y lo revisa con el técnico.',
-  'El técnico revisa los programas instalados en una muestra de equipos el primer lunes de cada mes y los compara con el registro de cambios. Lo que no esté autorizado se cuenta y se informa al jefe.',
-  'El técnico marca el estado de cada equipo (bueno, con fallas u obsoleto) en el inventario cada vez que lo atiende o lo reemplaza. El jefe consulta el porcentaje al cierre de cada mes.',
-  'El jefe anota en una hoja de control la fecha en que cada enlace completa su capacitación. Se actualiza al terminar cada jornada de formación y se revisa cada trimestre.',
-  'El técnico registra en el ticket crítico la hora en que la sede se detuvo y la hora en que volvió a trabajar. El jefe suma las horas al final del mes con el reporte de tickets críticos.',
-  'Al cerrar el ticket, el técnico marca si el caso se resolvió en el primer contacto. El jefe obtiene el porcentaje mensual con el reporte de la mesa de ayuda.',
-  'Al cerrarse el ticket, el usuario recibe un formulario en línea de tres preguntas. El jefe revisa los resultados cada mes en el tablero de Looker Studio.',
-  'El técnico firma con el usuario un acta de entrega por cada equipo nuevo y lo registra en el inventario ese mismo día. El jefe compara cada semana las actas con los equipos recibidos de la empresa.'
+  'El técnico registra cada equipo en el inventario de GLPI durante el levantamiento inicial, con apoyo del enlace de cada sucursal. El jefe revisa el porcentaje el último viernes de cada mes con el reporte de inventario.',
+  'El técnico abre un ticket en GLPI por cada llamada o mensaje en el momento en que lo recibe. Cada semana, el jefe compara los tickets abiertos con el registro de llamadas del Departamento.',
+  'GLPI calcula solo el tiempo entre la apertura y el cierre de cada ticket. El jefe descarga el reporte cada lunes y lo revisa con el técnico.',
+  'El primer lunes de cada mes, el técnico revisa en el inventario de GLPI los programas instalados en una muestra de equipos y los compara con el registro de cambios. Lo que no esté autorizado se cuenta y se informa al jefe.',
+  'El técnico marca el estado de cada equipo (bueno, con fallas u obsoleto) en el inventario de GLPI cada vez que lo atiende o lo reemplaza. El jefe consulta el porcentaje al cierre de cada mes.',
+  'El jefe anota en una hoja de cálculo la fecha en que cada enlace completa su capacitación. La hoja se actualiza al terminar cada jornada de formación y se revisa cada trimestre.',
+  'El técnico registra en el ticket crítico de GLPI la hora en que la sede se detuvo y la hora en que volvió a trabajar. El jefe suma las horas al final del mes con el reporte de tickets críticos.',
+  'Al cerrar el ticket en GLPI, el técnico marca si el caso se resolvió en el primer contacto. El jefe obtiene el porcentaje mensual con el reporte de GLPI.',
+  'Al cerrarse el ticket, GLPI le envía al usuario una encuesta de satisfacción de tres preguntas. El jefe revisa los resultados cada mes en el tablero de Looker Studio.',
+  'El técnico firma con el usuario un acta de entrega por cada equipo nuevo y lo registra en GLPI ese mismo día. El jefe compara cada semana las actas con los equipos recibidos de la empresa.'
 ];
 
 const GRAFICA = [
-  ['Equipos registrados en la mesa de ayuda', 0, 100, 'El levantamiento está en una hoja de cálculo, fuera de una herramienta de control'],
+  ['Equipos registrados en GLPI', 0, 100, 'El levantamiento está en una hoja de cálculo, fuera de una herramienta de control'],
   ['Solicitudes registradas como ticket', 0, 95, 'Hoy todo se atiende por llamada'],
   ['Tickets resueltos dentro del SLA', 0, 85, 'Hoy no existe SLA ni se mide'],
   ['Equipos en buen estado', 55, 90, '22 de 40 equipos'],
   ['Sucursales con enlace local capacitado', 0, 100, 'Ninguna de las 3 sucursales'],
   ['Casos resueltos en el primer contacto', 40, 70, 'Estimado por las llamadas repetidas al técnico'],
-  ['Usuarios satisfechos', 40, 85, 'Estimado por el volumen de quejas del personal']
+  ['Usuarios satisfechos', 40, 85, 'Estimado por el volumen de quejas del personal'],
+  ['Equipos nuevos entregados configurados y registrados', 0, 100, 'Los equipos del convenio aún no llegan']
 ];
 
 /* ===== Sesión didáctica 2 ===== */
@@ -1893,18 +1916,21 @@ tabla('t-cumplimiento', ['Aspecto evaluado', 'Norma o marco que lo exige', 'Situ
 }
 
 // Habilidades
-tabla('t-a1', ['N.º', 'Problema del caso', 'Habilidad técnica necesaria', '¿Por qué se necesita?', 'Marco teórico que la respalda'], A1.map((r, i) => ['HT-0' + (i + 1)].concat(r)));
+tabla('t-a1', ['N.º', 'Problema del caso', 'Habilidad técnica necesaria', '¿Por qué se necesita?', 'Marco teórico que la respalda'], A1.map((r, i) => ['HT-' + String(i + 1).padStart(2, '0')].concat(r)));
 const verEn = (texto, enlace) => oPend(texto) + (texto && enlace ? ' <a href="#' + enlace + '">Ver</a>' : '');
 {
   let n = 0;
-  tabla('t-a2', ['N.º', 'Nombre del integrante', 'Habilidad técnica que domina', 'Nivel', 'Evidencia', 'Problema del diagnóstico que atiende'],
-    EQUIPO.integrantes.flatMap(p => p.tecnicas.map(t => [String(++n), oPend(p.nombre), oPend(t.habilidad) + '<span class="cod">' + t.codigo + '</span>', oPend(t.nivel), verEn(t.evidencia, t.enlace), oPend(t.caso)])));
+  tabla('t-a2', ['N.º', 'Nombre del integrante', 'Habilidad técnica que domina', 'Evidencia', 'Problema del diagnóstico que atiende'],
+    EQUIPO.integrantes.flatMap(p => p.tecnicas.map(t => [String(++n), oPend(p.nombre), oPend(t.habilidad) + '<span class="cod">' + t.codigo + '</span>',
+      verEn(t.evidencia, t.enlace) + (t.captura ? ' · <a href="' + t.captura + '" target="_blank" rel="noopener">Ver captura</a>' : ''), oPend(t.caso)])));
 }
-tabla('t-b1', ['N.º', 'Situación del caso', 'Habilidad blanda necesaria', 'Conducta observable esperada', 'Marco teórico que la respalda'], B1.map((r, i) => ['HB-0' + (i + 1)].concat(r)));
+tabla('t-b1', ['N.º', 'Situación del caso', 'Habilidad blanda necesaria', 'Conducta observable esperada', 'Marco teórico que la respalda'], B1.map((r, i) => ['HB-' + String(i + 1).padStart(2, '0')].concat(r)));
 {
   let n = 0;
-  tabla('t-b2', ['N.º', 'Nombre del integrante', 'Habilidad blanda demostrada', 'Situación concreta donde la demostró', 'Evidencia en la página web', 'Relación con el caso'],
-    EQUIPO.integrantes.flatMap(p => p.blandas.map(b => [String(++n), oPend(p.nombre), oPend(b.habilidad) + '<span class="cod">' + b.codigo + '</span>', oPend(b.situacion), verEn(b.evidencia, b.enlace), oPend(b.caso)])));
+  const marcoHB = cod => (B1[parseInt(cod.slice(3), 10) - 1] || [])[3] || '';
+  tabla('t-b2', ['N.º', 'Nombre del integrante', 'Habilidad blanda demostrada', 'Situación concreta donde la demostró', 'Marco teórico que la respalda'],
+    EQUIPO.integrantes.flatMap(p => p.blandas.map(b => [String(++n), oPend(p.nombre), oPend(b.habilidad) + '<span class="cod">' + b.codigo + '</span>',
+      verEn(b.situacion, b.enlace), marcoHB(b.codigo)])));
 }
 document.getElementById('decalogo').innerHTML = DECALOGO.map(d => '<li><b>' + d[0] + '</b>' +
   '<span class="momento"><em>Hoy</em>' + d[1] + '</span><span class="momento fut"><em>Con los equipos nuevos</em>' + d[2] + '</span></li>').join('');
@@ -1923,9 +1949,9 @@ tabla('t-clasif', COLS_CLASIF, CLASIF);
 tabla('t-futuros', COLS_CLASIF, FUTUROS);
 document.getElementById('t-sla').innerHTML = Object.keys(SLA).map((cat, i) => '<h4>' + cat + '</h4><div id="sla-' + i + '"></div>').join('');
 Object.keys(SLA).forEach((cat, i) => tabla('sla-' + i,
-  ['Categoría', 'Prioridad', 'Impacto (usuarios afectados)', 'Urgencia', 'Tiempo de respuesta', 'Tiempo de resolución', '¿A quién se escala si no se cumple?'],
-  SLA[cat].map(f => [cat].concat(f))));
-tabla('t-medidas', ['Medida', '¿Qué problema del caso atiende?', 'Indicador estadístico', 'Meta', 'Fuente de datos'], MEDIDAS);
+  ['Problema', 'Categoría', 'Prioridad', 'Impacto a usuarios (cuántos)', 'Urgencia', 'Tiempo de respuesta', 'Tiempo de resolución', '¿A quién se escala si no se cumple?'],
+  SLA[cat].map(f => [f[0], cat].concat(f.slice(1)))));
+tabla('t-medidas', ['Medida', '¿Qué problema del caso atiende?', 'Indicador estadístico', 'Valor actual', 'Meta', 'Fuente de datos'], MEDIDAS);
 tabla('t-recoleccion', ['Medida', 'Quién, cuándo y con qué herramienta'], RECOLECCION.map((r, i) => [MEDIDAS[i][0], r]));
 document.getElementById('grafica').innerHTML =
   '<div class="leyenda"><span><i style="background:var(--bar-now)"></i>Actual</span><span><i style="background:var(--bar-goal)"></i>Meta</span></div>' +
