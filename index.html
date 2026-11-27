@@ -392,6 +392,7 @@ td:first-child{font-weight:600}
 .foto figcaption{font-size:.8rem; color:var(--muted); padding:.4rem .7rem}
 .foto.banner img{aspect-ratio:21/7}
 .foto.lado img{aspect-ratio:4/3}
+.foto.captura img{height:auto; object-fit:contain; background:#fff}
 @media (max-width:760px){ .foto.banner img{aspect-ratio:16/8} }
 .lugar-img img{display:block; width:100%; aspect-ratio:15/8; object-fit:cover}
 .creditos{margin-top:.8rem; font-size:.82rem; color:var(--hero-soft)}
@@ -753,6 +754,7 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
       <div class="ficha"><h4>Mesa de ayuda</h4><p>Una mesa de ayuda de software libre (GLPI), que reúne en una sola herramienta los tickets de fallas y el inventario de equipos, sin costo de licencia.</p></div>
       <div class="ficha"><h4>Complementos</h4><p>Acceso remoto para atender a las sucursales, un formulario en línea como canal de respaldo para reportar fallas y un tablero en Looker Studio con los indicadores.</p></div>
     </div>
+    <figure class="foto captura" id="captura-glpi" data-foto="glpi" data-ancho="1400"><img alt="Pantalla de la interfaz de GLPI" loading="lazy"><figcaption>Así se ve GLPI, la mesa de ayuda propuesta. Captura de referencia tomada de Wikimedia Commons.</figcaption></figure>
 
     <h4>Herramientas evaluadas</h4>
     <div id="t-opciones"></div>
@@ -1032,7 +1034,8 @@ const FOTOS = {
   coro: { archivo: 'Los Médanos de Coro, Estado Falcón, Venezuela.jpg', uso: 'Sucursal Coro: Médanos de Coro' },
   reparacion: { archivo: 'Computer repair in progress.jpg', uso: 'Diagnóstico: revisión de hardware' },
   'equipo-viejo': { archivo: 'A person working on old desktop computer.jpg', uso: 'Diagnóstico: equipo antiguo' },
-  tecnico: { archivo: 'Computer technician 01.jpg', uso: 'Diagnóstico: atención técnica' }
+  tecnico: { archivo: 'Computer technician 01.jpg', uso: 'Diagnóstico: atención técnica' },
+  glpi: { archivo: 'Glpi screenshot en.png', uso: 'Soporte técnico: interfaz de GLPI (captura de referencia)' }
 };
 const nombreCommons = k => encodeURIComponent(FOTOS[k].archivo.replace(/ /g, '_'));
 const urlFoto = (k, ancho) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + nombreCommons(k) + '?width=' + ancho;
@@ -1066,7 +1069,7 @@ const EQUIPO = {
           evidencia: 'Estadísticas del inventario y criterios de obsolescencia', enlace: 'diagnostico/estadisticas',
           caso: '18 de 40 equipos obsoletos o con fallas recurrentes' },
         { codigo: 'HT-06', habilidad: 'Manejo de GLPI: registro, clasificación y seguimiento de tickets', nivel: 'Intermedio',
-          evidencia: 'Propuesta de mesa de ayuda y flujo de atención', enlace: 'soporte/s6',
+          evidencia: 'Propuesta de mesa de ayuda y captura de referencia de GLPI', enlace: 'soporte/s6',
           captura: '',  /* enlace a la captura del ticket creado en GLPI */
           caso: 'Las fallas se atienden por teléfono y no queda ningún registro' },
         { codigo: 'HT-07', habilidad: 'Planificación del despliegue de equipos nuevos', nivel: 'Básico',
@@ -1708,7 +1711,7 @@ document.getElementById('portada').style.setProperty('--foto', 'url("' + urlFoto
 document.querySelectorAll('figure[data-foto]').forEach(f => {
   const img = f.querySelector('img');
   img.addEventListener('error', () => { f.hidden = true; });
-  img.src = urlFoto(f.dataset.foto, f.classList.contains('banner') ? 1600 : 900);
+  img.src = urlFoto(f.dataset.foto, +f.dataset.ancho || (f.classList.contains('banner') ? 1600 : 900));
 });
 document.getElementById('ofrecemos').innerHTML = OFRECEMOS.map(o => '<div class="oferta">' + ico(o[0]) + '<b>' + o[1] + '</b><span>' + o[2] + '</span></div>').join('');
 document.getElementById('valores').innerHTML = VALORES.map(v => '<div class="valor">' + ico(v[0]) + '<div><b>' + v[1] + '</b><p>' + v[2] + '</p></div></div>').join('');
