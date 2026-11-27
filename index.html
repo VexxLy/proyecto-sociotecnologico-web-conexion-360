@@ -379,6 +379,61 @@ td:first-child{font-weight:600}
 .metas{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin:1rem 0}
 .pie-equipo{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.05rem; color:var(--sun)!important}
 
+/* ===== Ronda 2 de observaciones ===== */
+[hidden]{display:none !important}
+.portada-foto{min-height:440px; display:flex; align-items:flex-end; padding:4.5rem 0 3rem;
+  background:linear-gradient(90deg, rgba(7,38,45,.94) 0%, rgba(7,38,45,.78) 45%, rgba(7,38,45,.2) 100%), var(--foto, none) center/cover no-repeat, var(--hero-bg)}
+.portada-foto h1{max-width:14ch}
+.hero-sub{color:var(--hero-soft); font-size:1.05rem; margin:.6rem 0 0; max-width:46ch}
+@media (max-width:760px){ .portada-foto{min-height:380px; background:linear-gradient(0deg, rgba(7,38,45,.95) 0%, rgba(7,38,45,.75) 55%, rgba(7,38,45,.35) 100%), var(--foto, none) center/cover no-repeat, var(--hero-bg)} }
+.foto{margin:1rem 0; border-radius:14px; overflow:hidden; background:var(--surface); border:1px solid var(--line)}
+.foto img{display:block; width:100%; height:100%; object-fit:cover}
+.foto figcaption{font-size:.8rem; color:var(--muted); padding:.4rem .7rem}
+.foto.banner img{aspect-ratio:21/7}
+.foto.lado img{aspect-ratio:4/3}
+@media (max-width:760px){ .foto.banner img{aspect-ratio:16/8} }
+.lugar-img img{display:block; width:100%; aspect-ratio:15/8; object-fit:cover}
+.creditos{margin-top:.8rem; font-size:.82rem; color:var(--hero-soft)}
+.creditos summary{cursor:pointer}
+.creditos ul{margin:.4rem 0 0; padding-left:1.1rem}
+.creditos a{color:var(--hero-soft)}
+.decalogo .momento{display:block; margin-top:.45rem; color:var(--ink); font-size:.92rem}
+.decalogo .momento em{display:inline-block; margin-right:.4rem; font-style:normal; font-size:.72rem; font-weight:700; border-radius:4px; padding:.05rem .4rem; background:var(--bg); border:1px solid var(--line); color:var(--accent)}
+.decalogo .momento.fut em{background:var(--sun); border-color:var(--sun); color:var(--sun-ink)}
+/* infografía B.4 */
+.ig2{background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; margin:1rem 0}
+.ig2-cab{background:var(--hero-bg); color:var(--hero-ink); padding:1rem 1.2rem}
+.ig2-cab b{display:block; font-family:"Bricolage Grotesque",sans-serif; font-size:1.35rem; color:var(--sun)}
+.ig2-cab span{color:var(--hero-soft)}
+.ig2-capa{display:flex; align-items:center; gap:.6rem; padding:1rem 1.2rem .2rem}
+.ig2-capa h4{margin:0}
+.ig2-num{width:1.9rem; height:1.9rem; border-radius:50%; background:var(--hero-bg); color:var(--sun); display:grid; place-items:center; font-weight:800}
+.ig2-cols{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.9rem; padding:.6rem 1.2rem 1rem}
+@media (max-width:860px){ .ig2-cols{grid-template-columns:1fr} }
+.ig2-col{border:1px solid var(--line); border-radius:12px; padding:.8rem; background:var(--bg); text-align:center}
+.ig2-col h5{font-family:"Bricolage Grotesque",sans-serif; font-size:1.15rem; margin:0}
+.ig2-col small{color:var(--muted)}
+.ig2-col p{margin:.5rem auto 0; font-size:.9rem; max-width:30ch}
+.ig2-col svg.radial{width:100%; max-width:250px; height:auto; margin:.4rem auto 0; display:block}
+.riggio{display:grid; grid-template-columns:auto 1fr 1fr; gap:4px; margin:.6rem 0 0; font-size:.78rem; text-align:center}
+.riggio span{padding:.4rem .3rem; border-radius:6px}
+.riggio .c{font-weight:700; color:var(--muted)}
+.riggio .f{font-weight:700; text-align:right; padding-right:.4rem; color:var(--muted)}
+.riggio .e{background:color-mix(in srgb, var(--alto) 22%, transparent)}
+.riggio .s{background:color-mix(in srgb, var(--accent) 20%, transparent)}
+.sayit{display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin-top:.6rem}
+.sayit div{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.55rem .4rem; font-size:.8rem; font-weight:600}
+.sayit .ico{display:block; margin:0 auto .3rem; width:1.7rem; height:1.7rem; color:var(--accent)}
+.ig2-caso{border:1px solid var(--line); border-left:5px solid var(--c); border-radius:12px; padding:.8rem .9rem; background:var(--bg)}
+.ig2-caso .cab{display:flex; align-items:center; gap:.5rem; margin-bottom:.4rem}
+.ig2-caso .cab .ico{width:2.1rem; height:2.1rem; padding:.4rem; border-radius:50%; background:var(--c); color:#FFFFFF}
+.ig2-caso .cab b{font-family:"Bricolage Grotesque",sans-serif}
+.ig2-caso dl{margin:0; font-size:.9rem}
+.ig2-caso dt{font-weight:700; font-size:.78rem; color:var(--muted); margin-top:.3rem}
+.ig2-caso dd{margin:0}
+.ig2 .frase{margin:.6rem 1.2rem 1.2rem}
+.cod{display:inline-block; font-size:.75rem; font-weight:700; color:var(--accent); border:1px solid var(--line); border-radius:4px; padding:0 .35rem; margin-left:.3rem; white-space:nowrap}
+
 footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px solid var(--sun); padding:1.8rem 0 calc(2rem + env(safe-area-inset-bottom,0px)); font-size:.95rem}
 .pie-grid{display:flex; gap:1.2rem; align-items:flex-start}
 .pie-logo{width:84px; height:84px; object-fit:contain; background:#FFFFFF; border-radius:12px; padding:6px; flex:none}
@@ -452,34 +507,11 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
   </symbol>
 </svg>
 <section class="vista" id="v-caso">
-  <div class="portada">
-    <div class="wrap portada-grid">
-      <div>
-        <p class="inst" id="inst-portada"></p>
-        <h1>Fundación Rutas del Araguaney</h1>
-        <p class="lema">“Conocer Venezuela es un derecho de todos”</p>
-        <p class="equipo" id="firma-equipo"></p>
-      </div>
-      <svg class="heroilu" viewBox="0 0 480 320" role="img" aria-label="Ilustración: un araguaney florecido junto a una carretera por la que pasa un autobús de turismo">
-        <title>Un araguaney y un autobús de turismo en la carretera</title>
-        <rect width="480" height="320" fill="#FFFFFF" opacity=".06"/>
-        <circle cx="400" cy="62" r="34" fill="#FFD23F" opacity=".9"/>
-        <path d="M0 210 C 90 150, 170 160, 250 190 S 400 150, 480 180 V320 H0Z" fill="#2F7A6B"/>
-        <path d="M0 250 C 120 215, 260 230, 480 220 V320 H0Z" fill="#256458"/>
-        <path d="M0 300 C 140 250, 330 262, 480 240 V280 C 330 296, 160 292, 0 330Z" fill="#14343B"/>
-        <path d="M0 316 C 150 270, 330 276, 480 260" stroke="#F2B705" stroke-width="3" stroke-dasharray="14 12" fill="none"/>
-        <path d="M112 262 C 116 222, 112 190, 104 165" stroke="#6B4423" stroke-width="11" fill="none" stroke-linecap="round"/>
-        <path d="M110 205 C 126 186, 146 176, 166 170 M108 188 C 94 174, 80 168, 64 166" stroke="#6B4423" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <circle cx="115" cy="120" r="30" fill="#F2B705"/><circle cx="80" cy="130" r="24" fill="#FFD23F"/><circle cx="150" cy="128" r="26" fill="#F7C948"/><circle cx="100" cy="95" r="24" fill="#FFD23F"/><circle cx="140" cy="92" r="22" fill="#F2B705"/><circle cx="62" cy="108" r="18" fill="#F7C948"/><circle cx="172" cy="108" r="18" fill="#FFD23F"/><circle cx="118" cy="72" r="20" fill="#F7C948"/><circle cx="88" cy="152" r="18" fill="#F2B705"/><circle cx="145" cy="154" r="18" fill="#FFD23F"/><circle cx="118" cy="150" r="16" fill="#F7C948"/><circle cx="190" cy="132" r="14" fill="#F2B705"/><circle cx="45" cy="132" r="14" fill="#FFD23F"/>
-        <g fill="#FFD23F"><circle cx="70" cy="245" r="3"/><circle cx="160" cy="236" r="2.5"/><circle cx="190" cy="250" r="3"/><circle cx="135" cy="268" r="2.5"/></g>
-        <g transform="translate(272 196)">
-          <rect width="160" height="58" rx="12" fill="#FFFFFF"/>
-          <rect y="36" width="160" height="8" fill="#0B5563"/>
-          <g fill="#BFE3E0"><rect x="12" y="10" width="26" height="18" rx="3"/><rect x="44" y="10" width="26" height="18" rx="3"/><rect x="76" y="10" width="26" height="18" rx="3"/><rect x="108" y="10" width="26" height="18" rx="3"/><rect x="141" y="10" width="13" height="24" rx="3"/></g>
-          <circle cx="34" cy="60" r="11" fill="#10282E"/><circle cx="34" cy="60" r="4" fill="#9FB8BA"/>
-          <circle cx="126" cy="60" r="11" fill="#10282E"/><circle cx="126" cy="60" r="4" fill="#9FB8BA"/>
-        </g>
-      </svg>
+  <div class="portada portada-foto" id="portada">
+    <div class="wrap">
+      <h1>Fundación Rutas del Araguaney</h1>
+      <p class="lema">“Conocer Venezuela es un derecho de todos”</p>
+      <p class="hero-sub">Turismo social para estudiantes y trabajadores públicos, con sedes en Caracas, Mérida, Porlamar y Coro.</p>
     </div>
   </div>
 
@@ -527,12 +559,9 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
   <div class="wrap">
     <h2>Diagnóstico</h2>
     <p class="entrada">Una foto de cómo está hoy la plataforma tecnológica de la Fundación, antes de recibir los equipos del convenio.</p>
+    <figure class="foto banner" data-foto="reparacion"><img alt="Técnico revisando el interior de una computadora" loading="lazy"><figcaption>Revisión de hardware. Foto ilustrativa.</figcaption></figure>
 
-    <h3>Inventario de equipos y ubicación</h3>
-    <p>Levantamiento físico hecho puesto por puesto en las cuatro sedes en noviembre de 2026. Cada equipo quedó con su código, marca, especificaciones, ubicación, usuario y estado.</p>
-    <dl class="cifras" id="cifras"></dl>
-
-    <h4>Estadísticas del inventario</h4>
+    <h3 id="estadisticas">Estadísticas del inventario</h3>
     <p>Elige cómo agrupar los equipos. Pasa el cursor sobre una barra para ver el detalle, o haz clic en ella para ver esos equipos en la ficha técnica.</p>
     <div class="tablero">
       <div class="seg" id="seg" role="group" aria-label="Agrupar equipos por"></div>
@@ -541,6 +570,15 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
       <p class="hallazgo" id="hallazgo"></p>
     </div>
     <div id="tip" hidden></div>
+
+    <h3>Inventario de equipos y ubicación</h3>
+    <div class="intro-grid">
+      <div>
+        <p>Levantamiento físico hecho puesto por puesto en las cuatro sedes en noviembre de 2026. Cada equipo quedó con su código, marca, especificaciones, ubicación, usuario y estado.</p>
+        <dl class="cifras" id="cifras"></dl>
+      </div>
+      <figure class="foto lado" data-foto="equipo-viejo"><img alt="Persona trabajando en una computadora de escritorio antigua" loading="lazy"><figcaption>Un equipo de escritorio de generación antigua. Foto ilustrativa.</figcaption></figure>
+    </div>
 
     <h4>¿Qué tienen en común los equipos que no fallan?</h4>
     <div class="perfil" id="perfil"></div>
@@ -564,7 +602,13 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
     <div id="t-problemas-diag"></div>
 
     <h3>Software de atención de fallas</h3>
-    <p>Hoy la Fundación no tiene ningún software para atender fallas: ni mesa de ayuda, ni inventario en sistema, ni una herramienta formal de acceso remoto. Así se atiende hoy una falla:</p>
+    <div class="intro-grid">
+      <div>
+        <p>Hoy la Fundación no tiene ningún software para atender fallas: ni mesa de ayuda, ni inventario en sistema, ni una herramienta formal de acceso remoto. Todo depende de que el técnico conteste el teléfono.</p>
+        <p>Así se atiende hoy una falla:</p>
+      </div>
+      <figure class="foto lado" data-foto="tecnico"><img alt="Técnico de computación trabajando en un equipo" loading="lazy"><figcaption>Atención técnica. Foto ilustrativa.</figcaption></figure>
+    </div>
     <ol class="asis" id="asis"></ol>
 
     <h3>Cumplimiento de normas de atención al usuario</h3>
@@ -590,42 +634,44 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
     <div id="t-a1"></div>
 
     <h3 id="a2"><span class="codigo">A.2</span>Habilidades técnicas del equipo de trabajo</h3>
-    <p>Tres habilidades por integrante, con su nivel, la evidencia que se puede revisar en esta página y el problema del caso donde se usaría.</p>
+    <p>Cada habilidad del equipo responde a un problema del diagnóstico y a una de las habilidades del cuadro A.1 (código HT).</p>
     <div id="t-a2"></div>
 
     <h3 id="b1"><span class="codigo">B.1</span>Habilidades blandas para atender la situación actual</h3>
     <div id="t-b1"></div>
 
     <h3 id="b2"><span class="codigo">B.2</span>Habilidades blandas del equipo de trabajo</h3>
-    <p>Cada habilidad viene de algo que pasó mientras hacíamos este trabajo. El enlace Ver lleva a la evidencia.</p>
+    <p>Cada habilidad se demostró durante el levantamiento en la Fundación y responde a una situación del cuadro B.1 (código HB). El enlace Ver lleva a la evidencia.</p>
     <div id="t-b2"></div>
 
     <h3 id="b3"><span class="codigo">B.3</span>Decálogo del soporte</h3>
-    <p>Diez principios de trato al usuario para el técnico de soporte de la Fundación.</p>
+    <p>Diez principios de trato al usuario para el técnico de soporte. Valen para hoy y para cuando lleguen los equipos del convenio, por eso cada uno trae los dos ejemplos.</p>
     <ol class="decalogo" id="decalogo"></ol>
 
     <h3 id="b4"><span class="codigo">B.4</span>Infografía del marco teórico</h3>
-    <div class="info">
-      <div class="capa">
-        <h4><i>1</i>Qué dice cada enfoque</h4>
-        <div class="tres">
-          <div><b>Goleman</b><small>Inteligencia emocional</small><p>Capacidad de reconocer y manejar las emociones propias y las de los demás. Tiene cinco componentes: autoconciencia, autorregulación, motivación, empatía y habilidades sociales.</p></div>
-          <div><b>Riggio</b><small>Habilidades sociales</small><p>Comunicarse bien es saber expresar, captar y controlar mensajes en dos planos: el emocional (no verbal) y el social (verbal). De ahí salen seis habilidades: expresividad, sensibilidad y control, emocionales y sociales.</p></div>
-          <div><b>SayIT</b><small>Soft skills para TI</small><p>Enfoque de habilidades blandas pensado para profesionales de TI. Parte de una idea simple: resolver la falla no alcanza si el técnico no sabe explicarla. Reúne las que más pesan en tecnología: comunicar sin jerga, orientarse al usuario, trabajar en equipo y adaptarse a los cambios.</p></div>
-        </div>
+    <div class="ig2">
+      <div class="ig2-cab"><b>Habilidades blandas en el soporte técnico</b><span>Tres enfoques aplicados a la Fundación Rutas del Araguaney</span></div>
+
+      <div class="ig2-capa"><span class="ig2-num">1</span><h4>Qué dice cada enfoque</h4></div>
+      <div class="ig2-cols">
+        <div class="ig2-col"><h5>Goleman</h5><small>Inteligencia emocional</small><svg class="radial" viewBox="0 0 260 220" role="img" aria-label="Los cinco componentes de la inteligencia emocional: autoconciencia, autorregulación, motivación, empatía y habilidades sociales"><line x1="130" y1="112" x2="130.0" y2="36.0" style="stroke:var(--line)" stroke-width="2"/><line x1="130" y1="112" x2="202.3" y2="88.5" style="stroke:var(--line)" stroke-width="2"/><line x1="130" y1="112" x2="174.7" y2="173.5" style="stroke:var(--line)" stroke-width="2"/><line x1="130" y1="112" x2="85.3" y2="173.5" style="stroke:var(--line)" stroke-width="2"/><line x1="130" y1="112" x2="57.7" y2="88.5" style="stroke:var(--line)" stroke-width="2"/><circle cx="130.0" cy="36.0" r="31" style="fill:var(--accent)"/><text x="130.0" y="34.0" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">Auto</text><text x="130.0" y="45.0" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">conciencia</text><circle cx="202.3" cy="88.5" r="31" style="fill:var(--ok)"/><text x="202.3" y="86.5" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">Auto</text><text x="202.3" y="97.5" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">regulación</text><circle cx="174.7" cy="173.5" r="31" style="fill:var(--alto)"/><text x="174.7" y="176.5" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">Motivación</text><circle cx="85.3" cy="173.5" r="31" style="fill:var(--crit)"/><text x="85.3" y="176.5" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">Empatía</text><circle cx="57.7" cy="88.5" r="31" style="fill:#6B5BA6"/><text x="57.7" y="86.5" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">Habilidades</text><text x="57.7" y="97.5" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">sociales</text><circle cx="130" cy="112" r="36" style="fill:var(--hero-bg)"/><text x="130" y="109" text-anchor="middle" font-size="9.5" font-weight="700" style="fill:var(--sun)">Inteligencia</text><text x="130" y="121" text-anchor="middle" font-size="9.5" font-weight="700" style="fill:var(--sun)">emocional</text></svg><p>Reconocer y manejar las emociones propias y las de los demás.</p></div>
+        <div class="ig2-col"><h5>Riggio</h5><small>Habilidades sociales</small>
+          <div class="riggio" role="table" aria-label="Las seis habilidades sociales de Riggio">
+            <span></span><span class="c">Emocional</span><span class="c">Social</span>
+            <span class="f">Expresividad</span><span class="e">Transmite calma</span><span class="s">Habla con claridad</span>
+            <span class="f">Sensibilidad</span><span class="e">Percibe la molestia</span><span class="s">Lee la situación</span>
+            <span class="f">Control</span><span class="e">Maneja su enojo</span><span class="s">Ajusta el trato</span>
+          </div>
+          <p>Saber expresar, captar y controlar mensajes en el plano emocional y en el social.</p></div>
+        <div class="ig2-col"><h5>SayIT</h5><small>Soft skills para TI</small><div class="sayit" id="sayit"></div>
+          <p>Resolver la falla no alcanza si el técnico no sabe explicarla.</p></div>
       </div>
-      <div class="capa">
-        <h4><i>2</i>Cómo se aplica en la Fundación</h4>
-        <div class="tres">
-          <div><b>Goleman</b><small>Empatía y autorregulación</small><p>Cuando un trabajador con un equipo obsoleto llama molesto por tercera vez, el técnico controla su propio cansancio y primero reconoce la frustración: “tiene razón, así es difícil trabajar”.</p></div>
-          <div><b>Riggio</b><small>Sensibilidad social</small><p>Las sucursales se sienten desatendidas. El técnico capta ese malestar y llama a cada sede una vez por semana, aunque no haya fallas, para preguntar cómo van.</p></div>
-          <div><b>SayIT</b><small>Comunicar sin jerga</small><p>El ingeniero presenta al presidente el plan del convenio en una página, hablando de sedes paralizadas, fechas y riesgos, y no de términos técnicos.</p></div>
-        </div>
-      </div>
-      <div class="capa">
-        <h4><i>3</i>Autoevaluación</h4>
-        <p class="frase" id="autoevaluacion"></p>
-      </div>
+
+      <div class="ig2-capa"><span class="ig2-num">2</span><h4>Cómo se aplica en la Fundación</h4></div>
+      <div class="ig2-cols" id="ig2-casos"></div>
+
+      <div class="ig2-capa"><span class="ig2-num">3</span><h4>Autoevaluación</h4></div>
+      <p class="frase" id="autoevaluacion"></p>
     </div>
   </div>
 </section>
@@ -962,6 +1008,7 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
       <p id="pie-programa"></p>
       <p id="pie-autores"></p>
       <p id="pie-caso"></p>
+      <details class="creditos"><summary>Créditos de las fotos</summary><ul id="creditos"></ul></details>
     </div>
   </div>
 </footer>
@@ -971,6 +1018,23 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
    1. DATOS QUE EL EQUIPO DEBE EDITAR
    Cambien el texto entre comillas. No borren comas ni comillas.
    ===================================================================== */
+
+/* Pestañas que todavía no se muestran (se activan quitándolas de esta lista). */
+const PESTANAS_OCULTAS = ['proyecto', 'portafolio', 'marco'];
+
+/* Fotos de Wikimedia Commons (licencias libres). Se muestran con su crédito en el pie de página. */
+const FOTOS = {
+  portada: { archivo: 'Araguaney (Tabebuia chrysantha), Venezuela.jpg', uso: 'Portada: araguaney florecido' },
+  caracas: { archivo: 'Paisaje de la ciudad de caracas y el avila Venezuela.jpg', uso: 'Sede principal: Caracas y El Ávila' },
+  merida: { archivo: 'Pico Bolívar visto desde Mérida.jpg', uso: 'Sucursal Mérida: Pico Bolívar' },
+  porlamar: { archivo: '2 Playa El Agua. Isla de Margarita, estado Nueva Esparta. Venezuela..jpg', uso: 'Sucursal Porlamar: Playa El Agua' },
+  coro: { archivo: 'Los Médanos de Coro, Estado Falcón, Venezuela.jpg', uso: 'Sucursal Coro: Médanos de Coro' },
+  reparacion: { archivo: 'Computer repair in progress.jpg', uso: 'Diagnóstico: revisión de hardware' },
+  'equipo-viejo': { archivo: 'A person working on old desktop computer.jpg', uso: 'Diagnóstico: equipo antiguo' },
+  tecnico: { archivo: 'Computer technician 01.jpg', uso: 'Diagnóstico: atención técnica' }
+};
+const nombreCommons = k => encodeURIComponent(FOTOS[k].archivo.replace(/ /g, '_'));
+const urlFoto = (k, ancho) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + nombreCommons(k) + '?width=' + ancho;
 
 /* Identificación institucional (aparece en el pie de todas las pestañas). Dejen vacío lo que no aplique. */
 const INSTITUCION = {
@@ -988,79 +1052,68 @@ const CEDULAS = { 'Alfonzo Rojas': '', 'Paola Bellorin': '' };
 const EQUIPO = {
   nombre: 'Conexión 360',
   lema: 'Soluciones técnicas y comunicación efectiva',
-  /* Cada integrante tiene una lista de habilidades técnicas y otra de blandas.
-     enlace: sección de esta página donde se ve la evidencia ("vista/ancla" o solo "vista"). */
+  /* Cada habilidad lleva el código de la habilidad del caso que cubre (HT en A.1, HB en B.1).
+     enlace: sección de esta página donde se ve la evidencia ("vista/ancla"). */
   integrantes: [
     {
       nombre: 'Alfonzo Rojas',
       tecnicas: [
-        { habilidad: 'Desarrollo web con HTML, CSS y JavaScript', nivel: 'Avanzado',
-          evidencia: 'Esta página: menú por pestañas, tablas que se ajustan al teléfono, filtros del inventario y cifras que se recalculan solas',
-          enlace: 'diagnostico/t-equipos',
-          caso: 'Publicar la base de conocimiento y las guías de autoservicio para los usuarios (A.1, documentación técnica)' },
-        { habilidad: 'Análisis de datos en hojas de cálculo y Looker Studio', nivel: 'Avanzado',
-          evidencia: 'Archivos de datos para Looker Studio y los resúmenes del diagnóstico: equipos por sede, criterios de obsolescencia y decisión por equipo',
-          enlace: 'diagnostico/t-criterios',
-          caso: 'Medir los indicadores del SLA y la continuidad del soporte (Parte II, estadísticas)' },
-        { habilidad: 'Diagnóstico de hardware y sistemas operativos', nivel: 'Intermedio',
-          evidencia: 'Levantamiento de los 40 equipos con especificaciones, estado y acción recomendada',
-          enlace: 'diagnostico/t-decision',
-          caso: 'Decidir qué equipos se reemplazan, reparan o repotencian con el convenio (A.1, equipos obsoletos)' }
+        { codigo: 'HT-01', habilidad: 'Gestión de inventario y activos de TI', nivel: 'Intermedio',
+          evidencia: 'Levantamiento de los 40 equipos y ficha técnica con código, ubicación y usuario', enlace: 'diagnostico/ficha',
+          caso: 'Inventario desactualizado: 8 equipos estaban en un puesto distinto al asignado' },
+        { codigo: 'HT-03', habilidad: 'Diagnóstico de hardware y evaluación de obsolescencia', nivel: 'Avanzado',
+          evidencia: 'Estadísticas del inventario y criterios de obsolescencia', enlace: 'diagnostico/estadisticas',
+          caso: '18 de 40 equipos obsoletos o con fallas recurrentes' },
+        { codigo: 'HT-06', habilidad: 'Administración de una mesa de ayuda', nivel: 'Intermedio',
+          evidencia: 'Propuesta de mesa de ayuda y flujo de atención', enlace: 'soporte/s6',
+          caso: 'Las fallas se atienden por teléfono y no queda ningún registro' }
       ],
       blandas: [
-        { habilidad: 'Comunicación efectiva',
-          situacion: 'Como estudiamos a distancia, le explicó a Paola por mensajes y notas de voz cómo está organizada la página y qué partes puede editar sin romperla.',
-          evidencia: 'Textos de la página escritos sin jerga, como el decálogo del soporte',
-          enlace: 'habilidades/b3',
-          caso: 'Hablar con el presidente y con los usuarios en palabras sencillas (B.1, comunicación con personas no técnicas)' },
-        { habilidad: 'Escucha activa y apertura a las observaciones',
-          situacion: 'Cuando el docente indicó los nombres que debían tener las pestañas, los cambió el mismo día y ajustó los títulos de cada parte.',
-          evidencia: 'Menú de la página con las pestañas Habilidades técnicas y blandas y Soporte técnico',
-          enlace: 'habilidades',
-          caso: 'Dejar que el usuario termine su reclamo antes de proponer una solución (decálogo, principio 2)' },
-        { habilidad: 'Planificación y organización del tiempo',
-          situacion: 'Ordenó el trabajo según el cronograma de cinco semanas: primero la empresa y el diagnóstico, luego la Parte I y al final la Parte II.',
-          evidencia: 'Sección Entregas, con los módulos, sus pesos y el estado de cada parte',
-          enlace: 'entregas',
-          caso: 'Repartir los casos del día entre dos personas para cuatro sedes (B.1, trabajo en equipo)' }
+        { codigo: 'HB-05', habilidad: 'Comunicación clara con personas no técnicas',
+          situacion: 'Al presentar el diagnóstico a la Presidencia, resumió los 18 equipos con problemas en una sola gráfica y sin tecnicismos.',
+          evidencia: 'Estadísticas del inventario', enlace: 'diagnostico/estadisticas',
+          caso: 'Presidente presionado por las quejas y el presupuesto' },
+        { codigo: 'HB-07', habilidad: 'Tacto y generación de confianza',
+          situacion: 'Durante el levantamiento preguntó por los equipos trasladados en la cuarentena sin acusar a nadie: “estamos actualizando el registro para darle mejor soporte”.',
+          evidencia: 'Columna Hallazgo de la ficha técnica', enlace: 'diagnostico/ficha',
+          caso: 'Trabajadores que se llevaron equipos en cuarentena' },
+        { codigo: 'HB-06', habilidad: 'Trabajo en equipo',
+          situacion: 'Se repartió el levantamiento con su compañera: él revisó la sede de Caracas y ella coordinó a distancia con las tres sucursales.',
+          evidencia: 'Resumen por sede del inventario', enlace: 'diagnostico/ficha',
+          caso: 'Departamento de dos personas para cuatro sedes' }
       ]
     },
     {
       nombre: 'Paola Bellorin',
       tecnicas: [
-        { habilidad: 'Ofimática: procesador de textos y presentaciones', nivel: 'Intermedio',
-          evidencia: 'Documento en PDF de la sesión 1, enlazado en Entregas',
-          enlace: 'entregas',
-          caso: 'Redactar procedimientos y guías de uso para los trabajadores (A.1, documentación técnica)' },
-        { habilidad: 'Gestión de archivos en la nube con Google Drive', nivel: 'Intermedio',
-          evidencia: 'Carpeta del equipo ordenada por módulo, con permisos de lectura para el docente',
-          enlace: 'entregas/carpeta',
-          caso: 'Copias de seguridad de la información de las sedes (A.1, planes de contingencia)' },
-        { habilidad: 'Grabación y edición básica de audio', nivel: 'Básico',
-          evidencia: 'Podcast de la sesión 1, enlazado en Entregas',
-          enlace: 'entregas',
-          caso: 'Grabar instrucciones cortas para que los usuarios resuelvan fallas simples sin llamar (A.1, guías de autoservicio)' }
+        { codigo: 'HT-04', habilidad: 'Soporte remoto y diagnóstico de conectividad', nivel: 'Intermedio',
+          evidencia: 'Tiempos de atención del soporte remoto en el SLA', enlace: 'soporte/s3',
+          caso: 'Las tres sucursales dependen del soporte a distancia' },
+        { codigo: 'HT-02', habilidad: 'Administración de sistemas operativos y control de cambios', nivel: 'Intermedio',
+          evidencia: 'Medida de control de cambios en las estadísticas del servicio', enlace: 'soporte/s4',
+          caso: '6 equipos con programas instalados por el usuario y 24 sin Windows 11' },
+        { codigo: 'HT-08', habilidad: 'Documentación técnica y guías para usuarios', nivel: 'Avanzado',
+          evidencia: 'Decálogo del soporte y flujo de atención propuesto', enlace: 'habilidades/b3',
+          caso: 'Usuarios que improvisan sus propias soluciones' }
       ],
       blandas: [
-        { habilidad: 'Responsabilidad y cumplimiento',
-          situacion: 'Grabó su parte del podcast desde su casa y la entregó a tiempo para unir los audios antes de la fecha.',
-          evidencia: 'Podcast de la sesión 1, enlazado en Entregas',
-          enlace: 'entregas',
-          caso: 'Cumplir los tiempos de respuesta que promete el SLA (decálogo, principio 7)' },
-        { habilidad: 'Orden y método de trabajo',
-          situacion: 'Organizó la carpeta de Drive por módulo y por tipo de entrega para que los dos encuentren cada archivo sin preguntar.',
-          evidencia: 'Carpeta general del equipo en la sección Entregas',
-          enlace: 'entregas/carpeta',
-          caso: 'Llevar el registro de equipos y tickets sin que se pierda información (B.1, tacto durante el inventario)' },
-        { habilidad: 'Adaptabilidad',
-          situacion: 'Se adaptó a trabajar a distancia con herramientas compartidas, como Drive y los audios enviados como documento, para no depender de reunirse.',
-          evidencia: 'Entregas armadas entre los dos sin reuniones presenciales',
-          enlace: 'entregas',
-          caso: 'Atender a las sucursales a distancia cuando no se puede viajar (B.1, sedes desatendidas)' }
+        { codigo: 'HB-01', habilidad: 'Empatía',
+          situacion: 'En Coro, el analista de reservas llegó molesto porque su equipo se apagaba; ella reconoció su frustración antes de revisar el equipo RA-COR-004.',
+          evidencia: 'Ficha técnica, equipo RA-COR-004', enlace: 'diagnostico/ficha',
+          caso: 'Trabajadores frustrados por sus equipos obsoletos' },
+        { codigo: 'HB-02', habilidad: 'Comunicación proactiva',
+          situacion: 'Antes del levantamiento llamó a cada sucursal para avisar la fecha de la visita y qué se iba a revisar.',
+          evidencia: 'Resumen por sede del inventario', enlace: 'diagnostico/ficha',
+          caso: 'Sucursales que se sienten desatendidas' },
+        { codigo: 'HB-03', habilidad: 'Asertividad y manejo de conflictos',
+          situacion: 'Con los usuarios que habían actualizado sus equipos por su cuenta explicó el riesgo sin culparlos y les pidió avisar antes de instalar algo.',
+          evidencia: 'Cifras del inventario', enlace: 'diagnostico/estadisticas',
+          caso: 'Usuarios que actualizaron software por su cuenta' }
       ]
     }
   ]
 };
+
 
 
 /* Frase personal de la infografía B.4 (cada integrante debe escribir la suya) */
@@ -1216,7 +1269,9 @@ const ICONOS = {
   chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
   memoria: '<rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 17v3M10 17v3M14 17v3M18 17v3M6 10v4M10 10v4M14 10v4M18 10v4"/>',
   disco: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 16h.01M11 16h6"/>',
-  etiqueta: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>'
+  etiqueta: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+  habla: '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/>',
+  refrescar: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/>'
 };
 const ico = (k, cls) => '<svg class="ico' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONOS[k] + '</svg>';
 
@@ -1247,13 +1302,13 @@ const ORGANIGRAMA = [
 ];
 
 const LUGARES = [
-  { nombre: 'Sede principal', ubicacion: 'Caracas, Distrito Capital', escena: 'caracas', alt: 'El cerro El Ávila detrás de los edificios de Caracas',
+  { nombre: 'Sede principal', ubicacion: 'Caracas, Distrito Capital', escena: 'caracas', foto: 'caracas', alt: 'El cerro El Ávila detrás de los edificios de Caracas',
     descripcion: 'Edificio de dos pisos. Aquí trabajan la Presidencia, las unidades centrales y el Departamento de Tecnología.', soporte: 'Presencial' },
-  { nombre: 'Sucursal Mérida', ubicacion: 'Mérida, estado Mérida', escena: 'merida', alt: 'Picos nevados de la Sierra Nevada con un teleférico',
+  { nombre: 'Sucursal Mérida', ubicacion: 'Mérida, estado Mérida', escena: 'merida', foto: 'merida', alt: 'Picos nevados de la Sierra Nevada con un teleférico',
     descripcion: 'Planes de montaña y turismo andino.', soporte: 'Remoto' },
-  { nombre: 'Sucursal Porlamar', ubicacion: 'Porlamar, estado Nueva Esparta', escena: 'porlamar', alt: 'Playa con palmera y mar en la isla de Margarita',
+  { nombre: 'Sucursal Porlamar', ubicacion: 'Porlamar, estado Nueva Esparta', escena: 'porlamar', foto: 'porlamar', alt: 'Playa con palmera y mar en la isla de Margarita',
     descripcion: 'Planes de playa en la isla de Margarita.', soporte: 'Remoto' },
-  { nombre: 'Sucursal Coro', ubicacion: 'Coro, estado Falcón', escena: 'coro', alt: 'Médanos de arena con un cardón bajo el sol',
+  { nombre: 'Sucursal Coro', ubicacion: 'Coro, estado Falcón', escena: 'coro', foto: 'coro', alt: 'Médanos de arena con un cardón bajo el sol',
     descripcion: 'Planes en los médanos, Paraguaná y la costa falconiana.', soporte: 'Remoto' }
 ];
 
@@ -1321,16 +1376,16 @@ const B1 = [
 ];
 
 const DECALOGO = [
-  ['Saludar e identificarse con respeto', 'Al atender la llamada de cualquier sede, el técnico dice su nombre y pregunta el del trabajador antes de hablar de la falla.'],
-  ['Escuchar antes de actuar', 'Cuando una trabajadora de la sucursal cuenta que lleva semanas sin poder trabajar bien, el técnico la deja terminar y repite lo que entendió antes de proponer algo.'],
-  ['Reconocer la frustración del otro', 'Ante un trabajador con un equipo obsoleto, el técnico empieza diciendo: “tiene razón en estar molesto; así es difícil cumplir con su trabajo”.'],
-  ['Hablar en palabras sencillas', 'Al personal que organiza los planes vacacionales se le explica qué pasó y qué sigue con palabras cotidianas, sin tecnicismos.'],
-  ['No culpar al usuario', 'Con quienes intentaron resolver por su cuenta durante la cuarentena, el técnico habla de cómo coordinarse mejor y no de quién se equivocó.'],
-  ['Tratar a todas las sedes por igual', 'La llamada de la sucursal del interior recibe la misma cortesía y dedicación que la de la oficina del presidente.'],
-  ['Prometer solo lo que se puede cumplir', 'Si hoy no puede atender a un trabajador, el técnico se lo dice con honestidad y le indica cuándo lo hará.'],
-  ['Mantener informado al usuario', 'Si la solución para una sucursal se demora, el técnico llama para contar cómo va, sin esperar a que le reclamen.'],
-  ['Conservar la calma bajo presión', 'Cuando coinciden llamadas de varias sedes, responde con tono sereno y no descarga su estrés en quien llama.'],
-  ['Despedirse con amabilidad y confirmar la conformidad', 'Antes de colgar, pregunta al trabajador si quedó conforme y le agradece su paciencia.']
+  ['Saludar e identificarse con respeto', 'Al atender la llamada de cualquier sede, dice su nombre y pregunta el del trabajador antes de hablar de la falla.', 'Al entregar un equipo nuevo, se presenta y explica a quién llamar si algo falla.'],
+  ['Escuchar antes de actuar', 'Deja terminar a la trabajadora de la sucursal que lleva semanas sin poder trabajar bien y repite lo que entendió.', 'Si alguien dice que “el equipo nuevo no sirve”, pregunta qué intentaba hacer antes de revisar nada.'],
+  ['Reconocer la frustración del otro', 'Ante un equipo obsoleto, empieza diciendo: “tiene razón en estar molesto; así es difícil cumplir con su trabajo”.', 'Si el usuario extraña su equipo viejo, reconoce que el cambio cuesta y le da tiempo para adaptarse.'],
+  ['Hablar en palabras sencillas', 'Al personal de planes vacacionales le explica qué pasó y qué sigue con palabras cotidianas.', 'En la entrega, explica lo nuevo con ejemplos de su trabajo diario, como abrir la lista de inscritos.'],
+  ['No culpar al usuario', 'Con quienes actualizaron sus equipos por su cuenta, habla de cómo coordinarse mejor y no de quién se equivocó.', 'Si un usuario borra un archivo en su equipo nuevo, lo ayuda a recuperarlo sin reproches.'],
+  ['Tratar a todas las sedes por igual', 'La llamada de una sucursal recibe la misma cortesía que la de la oficina del presidente.', 'Mérida, Porlamar y Coro reciben sus equipos con la misma atención y explicación que Caracas.'],
+  ['Prometer solo lo que se puede cumplir', 'Si hoy no puede atender a un trabajador, se lo dice con honestidad y le indica cuándo lo hará.', 'No anuncia una fecha de entrega de equipos hasta confirmarla con la Presidencia.'],
+  ['Mantener informado al usuario', 'Si la solución para una sucursal se demora, llama para contar cómo va sin esperar a que le reclamen.', 'Avisa a cada usuario con anticipación el día en que le cambiarán el equipo.'],
+  ['Conservar la calma bajo presión', 'Cuando coinciden llamadas de varias sedes, responde con tono sereno y no descarga su estrés en quien llama.', 'En la semana de entregas, cuando todos piden ayuda a la vez, atiende uno por uno sin perder la amabilidad.'],
+  ['Despedirse con amabilidad y confirmar la conformidad', 'Antes de colgar, pregunta al trabajador si quedó conforme y le agradece su paciencia.', 'Al terminar cada entrega, confirma con el usuario que ya puede trabajar con su equipo nuevo.']
 ];
 
 const INC = '<span class="pill p-alto">Incidente</span>', PRO = '<span class="pill p-medio">Problema</span>';
@@ -1626,7 +1681,12 @@ function tabla(id, cols, filas) {
 const oPend = v => v ? v : '<span class="pendiente">Por completar</span>';
 
 // Inicio
-document.getElementById('firma-equipo').textContent = 'Caso de estudio del equipo ' + EQUIPO.nombre + ': ' + EQUIPO.lema.toLowerCase() + '.';
+document.getElementById('portada').style.setProperty('--foto', 'url("' + urlFoto('portada', 1800) + '")');
+document.querySelectorAll('figure[data-foto]').forEach(f => {
+  const img = f.querySelector('img');
+  img.addEventListener('error', () => { f.hidden = true; });
+  img.src = urlFoto(f.dataset.foto, f.classList.contains('banner') ? 1600 : 900);
+});
 document.getElementById('ofrecemos').innerHTML = OFRECEMOS.map(o => '<div class="oferta">' + ico(o[0]) + '<b>' + o[1] + '</b><span>' + o[2] + '</span></div>').join('');
 document.getElementById('valores').innerHTML = VALORES.map(v => '<div class="valor">' + ico(v[0]) + '<div><b>' + v[1] + '</b><p>' + v[2] + '</p></div></div>').join('');
 const depto = d => '<div class="depto' + (d.clase ? ' ' + d.clase : '') + '"><div class="depto-cab">' + ico(d.icono) + '<b>' + d.nombre + '</b></div><ul>' +
@@ -1635,7 +1695,8 @@ document.getElementById('org-top').innerHTML = depto(ORGANIGRAMA[0]);
 document.getElementById('org-rama').innerHTML = ORGANIGRAMA.slice(1).filter(d => d.clase !== 'externo').map(depto).join('');
 document.getElementById('org-externo').innerHTML = ORGANIGRAMA.filter(d => d.clase === 'externo').map(depto).join('');
 document.getElementById('lugares').innerHTML = LUGARES.map(l =>
-  '<article class="lugar"><svg viewBox="0 0 300 160" role="img" aria-label="' + l.alt + '"><use href="#esc-' + l.escena + '"/></svg><div><h4>' + l.nombre + '</h4><p class="donde">' + l.ubicacion + '</p><p>' + l.descripcion + '</p>' +
+  '<article class="lugar"><div class="lugar-img"><img src="' + urlFoto(l.foto, 800) + '" alt="' + l.alt + '" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">' +
+  '<svg viewBox="0 0 300 160" role="img" aria-label="' + l.alt + '" hidden><use href="#esc-' + l.escena + '"/></svg></div><div><h4>' + l.nombre + '</h4><p class="donde">' + l.ubicacion + '</p><p>' + l.descripcion + '</p>' +
   '<p class="soporte">' + ico(l.soporte === 'Presencial' ? 'tecnologia' : 'remoto') + 'Soporte técnico ' + l.soporte.toLowerCase() + '</p></div></article>').join('');
 document.getElementById('partes').innerHTML = PARTES.map(p =>
   '<div class="parte" style="--c:' + p[4] + '">' + ico('persona', 'avatar') + '<div><b>' + p[0] + '</b><span class="rol">' + p[1] + '</span><p>' + p[2] + '</p><span class="influ">Influencia ' + p[3].toLowerCase() + '</span></div></div>').join('');
@@ -1823,7 +1884,7 @@ document.getElementById('nota-convenio').innerHTML = '<p>Para el convenio: hacen
 
 tabla('t-opciones', ['Herramienta', 'Inventario de equipos', 'Licencia', 'En español', 'Decisión'], OPCIONES);
 tabla('t-problemas-diag', ['Problema', 'Descripción', 'Dónde ocurre'], PROBLEMAS_DIAG);
-tabla('t-cumplimiento', ['Práctica de atención al usuario', 'Norma o marco', 'Situación actual', 'Cumplimiento'], CUMPLIMIENTO);
+tabla('t-cumplimiento', ['Aspecto evaluado', 'Norma o marco que lo exige', 'Situación actual', 'Cumplimiento'], CUMPLIMIENTO);
 {
   const nNo = CUMPLIMIENTO.filter(f => f[3] === NO).length, nPar = CUMPLIMIENTO.filter(f => f[3] === PARCIAL).length;
   const nSi = CUMPLIMIENTO.length - nNo - nPar;
@@ -1832,14 +1893,28 @@ tabla('t-cumplimiento', ['Práctica de atención al usuario', 'Norma o marco', '
 }
 
 // Habilidades
-tabla('t-a1', ['Problema del caso', 'Habilidad técnica necesaria', '¿Por qué se necesita?', 'Marco teórico que la respalda'], A1);
+tabla('t-a1', ['N.º', 'Problema del caso', 'Habilidad técnica necesaria', '¿Por qué se necesita?', 'Marco teórico que la respalda'], A1.map((r, i) => ['HT-0' + (i + 1)].concat(r)));
 const verEn = (texto, enlace) => oPend(texto) + (texto && enlace ? ' <a href="#' + enlace + '">Ver</a>' : '');
-tabla('t-a2', ['Nombre del integrante', 'Habilidad técnica que domina', 'Nivel', 'Evidencia', 'Relación con el caso'],
-  EQUIPO.integrantes.flatMap(p => p.tecnicas.map(t => [oPend(p.nombre), oPend(t.habilidad), oPend(t.nivel), verEn(t.evidencia, t.enlace), oPend(t.caso)])));
-tabla('t-b1', ['Situación del caso', 'Habilidad blanda necesaria', 'Conducta observable esperada', 'Marco teórico que la respalda'], B1);
-tabla('t-b2', ['Nombre del integrante', 'Habilidad blanda demostrada', 'Situación concreta donde la demostró', 'Evidencia en la página web', 'Relación con el caso'],
-  EQUIPO.integrantes.flatMap(p => p.blandas.map(b => [oPend(p.nombre), oPend(b.habilidad), oPend(b.situacion), verEn(b.evidencia, b.enlace), oPend(b.caso)])));
-document.getElementById('decalogo').innerHTML = DECALOGO.map(d => '<li><b>' + d[0] + '</b><span>' + d[1] + '</span></li>').join('');
+{
+  let n = 0;
+  tabla('t-a2', ['N.º', 'Nombre del integrante', 'Habilidad técnica que domina', 'Nivel', 'Evidencia', 'Problema del diagnóstico que atiende'],
+    EQUIPO.integrantes.flatMap(p => p.tecnicas.map(t => [String(++n), oPend(p.nombre), oPend(t.habilidad) + '<span class="cod">' + t.codigo + '</span>', oPend(t.nivel), verEn(t.evidencia, t.enlace), oPend(t.caso)])));
+}
+tabla('t-b1', ['N.º', 'Situación del caso', 'Habilidad blanda necesaria', 'Conducta observable esperada', 'Marco teórico que la respalda'], B1.map((r, i) => ['HB-0' + (i + 1)].concat(r)));
+{
+  let n = 0;
+  tabla('t-b2', ['N.º', 'Nombre del integrante', 'Habilidad blanda demostrada', 'Situación concreta donde la demostró', 'Evidencia en la página web', 'Relación con el caso'],
+    EQUIPO.integrantes.flatMap(p => p.blandas.map(b => [String(++n), oPend(p.nombre), oPend(b.habilidad) + '<span class="cod">' + b.codigo + '</span>', oPend(b.situacion), verEn(b.evidencia, b.enlace), oPend(b.caso)])));
+}
+document.getElementById('decalogo').innerHTML = DECALOGO.map(d => '<li><b>' + d[0] + '</b>' +
+  '<span class="momento"><em>Hoy</em>' + d[1] + '</span><span class="momento fut"><em>Con los equipos nuevos</em>' + d[2] + '</span></li>').join('');
+document.getElementById('sayit').innerHTML = [['habla', 'Comunicar sin jerga'], ['persona', 'Orientarse al usuario'], ['personas', 'Trabajar en equipo'], ['refrescar', 'Adaptarse a los cambios']]
+  .map(s => '<div>' + ico(s[0]) + s[1] + '</div>').join('');
+document.getElementById('ig2-casos').innerHTML = [
+  ['telefono', 'Goleman', 'var(--accent)', 'Un trabajador con un equipo obsoleto llama molesto por tercera vez.', 'El técnico controla su propio cansancio y reconoce la frustración antes de revisar: “tiene razón, así es difícil trabajar”.'],
+  ['red', 'Riggio', 'var(--alto)', 'Las sucursales se sienten desatendidas.', 'El técnico capta ese malestar y llama a cada sede una vez por semana, aunque no haya fallas.'],
+  ['tecnologia', 'SayIT', 'var(--ok)', 'El presidente necesita entender el plan del convenio.', 'El ingeniero se lo presenta en una página, con fechas y riesgos, sin términos técnicos.']
+].map(c => '<div class="ig2-caso" style="--c:' + c[2] + '"><div class="cab">' + ico(c[0]) + '<b>' + c[1] + '</b></div><dl><dt>Situación</dt><dd>' + c[3] + '</dd><dt>Respuesta</dt><dd>' + c[4] + '</dd></dl></div>').join('');
 document.getElementById('autoevaluacion').textContent = AUTOEVALUACION;
 
 // Soporte técnico
@@ -1869,7 +1944,7 @@ document.getElementById('entregas').innerHTML = MODULOS.map((m, i) =>
 ).join('');
 MODULOS.forEach((m, i) => tabla('mod-' + i, ['Parte', 'Peso', 'Dónde está'], m.partes.map(p => [p.nombre, p.peso + ' %',
   p.url ? enlace(p.url, 'Abrir en Drive') :
-  p.enPagina ? '<a href="#' + p.enPagina + '">' + (p.enPagina === 'caso' ? 'Esta página' : 'Pestaña ' + document.querySelector('nav.vistas a[href="#' + p.enPagina + '"]').textContent) + '</a>' :
+  p.enPagina && !PESTANAS_OCULTAS.includes(p.enPagina) ? '<a href="#' + p.enPagina + '">' + (p.enPagina === 'caso' ? 'Esta página' : 'Pestaña ' + document.querySelector('nav.vistas a[href="#' + p.enPagina + '"]').textContent) + '</a>' :
   '<span class="pendiente">Próximas sesiones</span>'])));
 tabla('t-equipo', ['Integrante', 'Equipo'], EQUIPO.integrantes.map(p => [oPend(p.nombre), EQUIPO.nombre]));
 
@@ -1931,19 +2006,22 @@ document.getElementById('fases').innerHTML = AUTORES.map(a =>
   const I = INSTITUCION;
   const extra = [I.seccion && 'Sección ' + I.seccion, I.lapso && 'Lapso ' + I.lapso, I.docente && 'Docente: ' + I.docente].filter(Boolean);
   document.getElementById('pie-uni').textContent = I.universidad;
-  document.getElementById('pie-equipo').textContent = 'Equipo ' + EQUIPO.nombre + ': ' + EQUIPO.lema;
+  document.getElementById('pie-equipo').textContent = 'Caso de estudio del equipo ' + EQUIPO.nombre + ': ' + EQUIPO.lema.toLowerCase() + '.';
   document.getElementById('pie-programa').textContent = I.programa + '. ' + I.unidad + ', ' + I.trayecto + '.' + (extra.length ? ' ' + extra.join('. ') + '.' : '');
   document.getElementById('pie-autores').innerHTML = '<b>Autores:</b> ' + EQUIPO.integrantes.map(p =>
     p.nombre + (CEDULAS[p.nombre] ? ' (C.I. ' + CEDULAS[p.nombre] + ')' : '')).join(' y ') + '.';
-  document.getElementById('pie-caso').textContent = 'Caso de estudio: Fundación Rutas del Araguaney. Sedes en Caracas, Mérida, Porlamar y Coro.';
-  document.getElementById('inst-portada').textContent = 'UNETI. ' + I.programa + '. ' + I.unidad + ', ' + I.trayecto + '.';
+  document.getElementById('pie-caso').textContent = 'Fundación Rutas del Araguaney. Sedes en Caracas, Mérida, Porlamar y Coro.';
 }
+
+document.getElementById('creditos').innerHTML = Object.keys(FOTOS).map(k =>
+  '<li>' + FOTOS[k].uso + ': <a href="https://commons.wikimedia.org/wiki/File:' + nombreCommons(k) + '" target="_blank" rel="noopener">' + FOTOS[k].archivo + '</a>, Wikimedia Commons (autor y licencia en el enlace)</li>').join('');
 
 // Navegación entre secciones
 const VISTAS = ['caso', 'diagnostico', 'habilidades', 'soporte', 'proyecto', 'portafolio', 'marco', 'entregas'];
+document.querySelectorAll('nav.vistas a').forEach(a => { if (PESTANAS_OCULTAS.includes(a.getAttribute('href').slice(1))) a.hidden = true; });
 function mostrar() {
   const [h, ancla] = location.hash.replace('#', '').split('/');
-  const actual = VISTAS.includes(h) ? h : 'caso';
+  const actual = VISTAS.includes(h) && !PESTANAS_OCULTAS.includes(h) ? h : 'caso';
   VISTAS.forEach(v => { document.getElementById('v-' + v).hidden = (v !== actual); });
   document.querySelectorAll('nav.vistas a').forEach(a => {
     if (a.getAttribute('href') === '#' + actual) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
