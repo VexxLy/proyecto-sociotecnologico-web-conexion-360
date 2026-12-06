@@ -91,6 +91,8 @@ nav.vistas a[aria-current="page"]{border-bottom-color:var(--sun); color:var(--su
 main{padding-bottom:4rem}
 .vista[hidden]{display:none}
 .entrada{color:var(--muted); font-size:1.05rem}
+.pf-boton{display:inline-block; padding:.6rem 1.1rem; border-radius:999px; background:var(--hero-bg); color:#fff; font-weight:600; text-decoration:none; box-shadow:inset 0 0 0 1px rgba(191,227,224,.5)}
+.pf-boton:hover{filter:brightness(1.15)}
 .causa{display:block; margin-top:.3rem; color:var(--muted); font-size:.85em; line-height:1.35}
 .nota{border-left:4px solid var(--sun); background:var(--surface); padding:.8rem 1rem; margin:1rem 0; max-width:78ch; font-size:.95rem}
 .nota p{margin:.2rem 0}
@@ -829,124 +831,18 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
      VISTA 6 · PORTAFOLIO DIGITAL
      ============================================================ -->
 <section class="vista" id="v-portafolio" hidden>
-  <div class="pf-portada">
-    <div class="wrap">
-      <div>
-        <h2>Portafolio digital</h2>
-        <p class="sub">Hagamos un Portafolio digital: proyectos sociotecnológicos aplicados a la Fundación Rutas del Araguaney</p>
-        <dl>
-          <dt>Institución</dt><dd>Universidad Nacional Experimental para las Telecomunicaciones e Informática (UNETI)</dd>
-          <dt>Programa</dt><dd>PNF en Ingeniería en Informática</dd>
-          <dt>Unidad curricular</dt><dd>Proyecto Sociotecnológico I. Trayecto I, Módulo 1, Sesión didáctica 2</dd>
-          <dt>Equipo</dt><dd id="pf-equipo"></dd>
-        </dl>
-      </div>
-      <svg viewBox="0 0 420 300" role="img" aria-label="Ilustración: una computadora portátil conectada a las cuatro sedes de la Fundación">
-        <title>Una computadora conectada a cuatro sedes</title>
-        <rect x="0" y="0" width="420" height="300" rx="18" fill="#FFFFFF" opacity=".06"/>
-        <path d="M60 70 C 140 30, 200 120, 270 70 S 380 120, 360 200" fill="none" stroke="#F2B705" stroke-width="3" stroke-dasharray="8 8"/>
-        <circle cx="60" cy="70" r="11" fill="#F2B705"/><circle cx="270" cy="70" r="11" fill="#F2B705"/><circle cx="360" cy="200" r="11" fill="#F2B705"/><circle cx="150" cy="62" r="11" fill="#F2B705"/>
-        <text x="60" y="48" fill="#BFE3E0" font-size="13" text-anchor="middle" font-family="Public Sans, sans-serif">Caracas</text>
-        <text x="150" y="40" fill="#BFE3E0" font-size="13" text-anchor="middle" font-family="Public Sans, sans-serif">Mérida</text>
-        <text x="270" y="48" fill="#BFE3E0" font-size="13" text-anchor="middle" font-family="Public Sans, sans-serif">Coro</text>
-        <text x="372" y="230" fill="#BFE3E0" font-size="13" text-anchor="middle" font-family="Public Sans, sans-serif">Porlamar</text>
-        <rect x="110" y="140" width="170" height="105" rx="8" fill="#0D3540" stroke="#BFE3E0" stroke-width="3"/>
-        <rect x="124" y="153" width="142" height="78" rx="3" fill="#FFFFFF" opacity=".12"/>
-        <path d="M90 252 H300 L286 266 H104 Z" fill="#BFE3E0"/>
-        <path d="M142 200 l18 -18 l14 12 l22 -26 l20 20 l18 -14" fill="none" stroke="#F2B705" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M195 140 V95" stroke="#BFE3E0" stroke-width="2" stroke-dasharray="4 5"/>
-        <circle cx="195" cy="88" r="6" fill="#BFE3E0"/>
-      </svg>
-    </div>
-  </div>
-
   <div class="wrap">
-    <div class="indice" aria-label="Ir a">
-      <button data-ir="pf-autores">Autores</button><button data-ir="pf-intro">Introducción</button>
-      <button data-ir="pf-a1">1. Infografía</button><button data-ir="pf-a2">2. Mapa mixto</button><button data-ir="pf-a3">3. Ejemplos</button>
-      <button data-ir="c1">4. Catálogo de Herramientas</button><button data-ir="pf-a5">5. Conclusiones</button>
-      <button data-ir="pf-reflex">Reflexiones</button><button data-ir="pf-refs">Referencias</button>
+    <h2>Portafolio digital</h2>
+    <p class="entrada">El portafolio digital del equipo se publica en el portafolio de Arquitectura del Computador. Aquí queda el catálogo de herramientas que pide la sesión didáctica 2.</p>
+    <div class="ficha pf-enlace">
+      <h4>Portafolio de Arquitectura del Computador</h4>
+      <p>Trabajos, laboratorios y evidencias del trayecto en un solo sitio.</p>
+      <p><a id="pf-enlace" class="pf-boton" target="_blank" rel="noopener">Abrir el portafolio</a></p>
     </div>
 
-    <h3 id="pf-autores">Autores</h3>
-    <div class="rejilla" id="autores"></div>
-
-    <h3 id="pf-intro">Introducción</h3>
-    <p>Este portafolio reúne las actividades de la Sesión didáctica 2 de Proyecto Sociotecnológico I. Su objetivo es mostrar cómo aplicamos el concepto de proyecto, sus tipos, sus elementos y su ciclo de vida a un caso concreto: la renovación tecnológica de la Fundación Rutas del Araguaney, que tiene 18 de sus 40 equipos obsoletos o con fallas y un departamento de tecnología de dos personas para cuatro sedes.</p>
-    <p>Cada actividad trae su fecha de publicación, la evidencia y una nota sobre cómo la hicimos. Después vienen las reflexiones individuales, la conclusión y las referencias. Trabajamos a distancia, así que todo se armó con herramientas compartidas.</p>
-
-    <h2>Desarrollo</h2>
-
-    <h3 id="pf-a1">Actividad 1. Infografía: tipos de proyectos</h3>
-    <p class="meta" data-fecha="a1"></p>
-    <div class="ig">
-      <div class="ig-cabeza">
-        <h4>¿Qué es un proyecto?</h4>
-        <p>“Un plan o esquema que consiste en una serie de pasos o actividades a ejecutar de manera estructurada, con el fin de producir determinados bienes o servicios, capaces de satisfacer necesidades o resolver problemas, dentro de los límites de un presupuesto y de un periodo de tiempo dados” (Armao y Urbina, 2021).</p>
-      </div>
-      <ul class="ig-rasgos" aria-label="Características de todo proyecto">
-        <li>Pasos ordenados</li><li>Produce bienes o servicios</li><li>Resuelve un problema o una necesidad</li><li>Tiene presupuesto</li><li>Tiene un plazo</li>
-      </ul>
-      <div class="ig-grid" id="ig-grid"></div>
-      <div class="ig-dif">
-        <h5>Diferencias que más confunden</h5>
-        <ul>
-          <li><b>Tecnológico e informático.</b> El primero se define por el problema (técnico); el segundo, por el contenido (sistemas, software, redes o equipos). Un proyecto informático casi siempre es tecnológico, pero no todo proyecto tecnológico es informático.</li>
-          <li><b>Social y sin fines de lucro.</b> Social habla del propósito; sin fines de lucro, de qué pasa con el dinero. Un proyecto puede ser social y aun así cobrar una cuota para sostenerse.</li>
-          <li><b>Simple y micro.</b> Simple mide cuántas partes dependen entre sí; micro mide el tamaño. Un proyecto pequeño puede ser complejo si coordina a muchos actores.</li>
-        </ul>
-      </div>
-    </div>
-    <p class="proceso"><b>Cómo la hicimos.</b> Partimos de los once criterios de Armao y Urbina (2021) e investigamos las características de cada tipo. Marcamos en amarillo los que más se relacionan con Ingeniería en Informática y anotamos las diferencias que nos costó separar al clasificar el caso.</p>
-
-    <h3 id="pf-a2">Actividad 2. Mapa mixto: elementos y ciclo de vida de un proyecto</h3>
-    <p class="meta" data-fecha="a2"></p>
-    <div class="mapa">
-      <div class="centro"><b>Proyecto</b><span>Pasos ordenados para resolver un problema con un presupuesto y un plazo</span></div>
-      <div class="ramas">
-        <div class="rama">
-          <span class="palabra">se compone de</span>
-          <h5>Elementos (Armao y Urbina, 2021)</h5>
-          <div class="nodos" id="mapa-elementos"></div>
-        </div>
-        <div class="rama">
-          <span class="palabra">avanza por</span>
-          <h5>Ciclo de vida</h5>
-          <ol class="cadena" id="mapa-ciclo"></ol>
-        </div>
-      </div>
-    </div>
-    <p class="proceso"><b>Cómo la hicimos.</b> Es un mapa mixto porque combina un mapa mental (todo sale del concepto central) con uno conceptual (las ramas se unen con palabras de enlace). A la izquierda van los ocho elementos de la lectura; a la derecha, el ciclo de vida genérico del PMBOK (PMI, 2017) junto a las etapas del proyecto sociotecnológico. La etiqueta naranja de cada elemento indica en qué etapa pesa más.</p>
-
-    <h3 id="pf-a3">Actividad 3. Ejemplos de proyectos sociotecnológicos en Ingeniería en Informática</h3>
-    <p class="meta" data-fecha="a3"></p>
-    <p>Resumen gráfico de tres proyectos venezolanos y del nuestro. Cada tarjeta responde las mismas preguntas para poder compararlos.</p>
-    <div class="ejemplos" id="ejemplos"></div>
-    <p class="proceso"><b>Cómo la hicimos.</b> Buscamos proyectos reales que unieran informática y beneficio social, y los ordenamos por área: soporte técnico, sistemas operativos libres y desarrollo de aplicaciones. Agregamos el caso de la Fundación para ver dónde encaja.</p>
-
-    <h3 id="c1">Actividad 4. Catálogo de Herramientas</h3>
-    <p class="meta" data-fecha="a4"></p>
-    <p>Cada fila toma un problema identificado en la Sesión didáctica 1 y explica cómo lo resuelve la herramienta. El nombre de la herramienta abre su sitio oficial o su documentación. Respaldo: ITIL 4 (gestión de servicios), COBIT (gestión de activos) e ISO/IEC 20000.</p>
+    <h3 id="c1"><span class="codigo">2.1</span>Catálogo de Herramientas</h3>
+    <p>Cada fila toma un problema actual o futuro identificado en la Sesión didáctica 1 y explica cómo lo resuelve la herramienta. El nombre de la herramienta abre su sitio oficial o su documentación. Respaldo: ITIL 4 (gestión de servicios), COBIT (gestión de activos) e ISO/IEC 20000.</p>
     <div id="t-catalogo"></div>
-    <p class="proceso"><b>Cómo la hicimos.</b> Tomamos los problemas actuales y futuros de la Sesión didáctica 1 y buscamos para cada uno una herramienta con sitio oficial. Preferimos software libre por el presupuesto de la Fundación.</p>
-
-    <h3 id="pf-a5">Actividad 5. Conclusiones: importancia e impacto de los proyectos sociotecnológicos en Informática</h3>
-    <p class="meta" data-fecha="a5"></p>
-    <p><b>Llevan la carrera a problemas reales.</b> La Resolución 549 del MPPEU (2010), citada por Armao y Urbina (2021), define los proyectos como el eje central de los Programas Nacionales de Formación, donde se integran saberes y se contrastan teoría y práctica. En informática ese contraste es inmediato: un inventario, una mesa de ayuda o una red funcionan o no funcionan.</p>
-    <p><b>El impacto se mide en personas atendidas.</b> Una sola jornada del plan de mantenimiento de Canaimitas devolvió 60 computadoras a una escuela de La Vega (DPL News, 2019). En la Fundación, bajar los equipos con fallas de 45 % a 10 % o menos significa que las cuatro sedes atienden sin detenerse a quienes viajan con ella.</p>
-    <p><b>Sostienen la soberanía tecnológica.</b> Canaima GNU/Linux nació del Decreto 3.390 y es el sistema oficial de las estaciones de trabajo de la Administración Pública desde 2011 (EcuRed, s.f.). Por eso nuestro catálogo prefiere software libre: baja costos y no depende de licencias externas.</p>
-    <p><b>Fortalecen a las comunidades organizadas.</b> La Info App de Infocentro busca digitalizar los datos de las comunidades para agilizar sus procesos (DPL News, 2023). La tecnología sirve cuando la usan quienes la necesitan, y por eso nuestro proyecto incluye enlaces locales y capacitación.</p>
-    <p><b>Nos preparan para las pasantías.</b> El próximo trayecto incluye pasantías de servicio técnico. Diagnosticar equipos, clasificar incidentes y documentar soluciones en este caso es la misma práctica que haremos en una institución real.</p>
-
-    <h3 id="pf-reflex">Reflexiones de aprendizaje individuales</h3>
-    <p>Cada integrante reflexiona sobre lo que aprendió en cada actividad.</p>
-    <div id="reflexiones"></div>
-
-    <h3>Conclusión del portafolio</h3>
-    <p>Clasificar el caso, ordenar sus elementos y revisar ejemplos reales nos mostró que la renovación tecnológica de la Fundación es un proyecto sociotecnológico completo: tiene un problema técnico medible, una comunidad que lo vive y un plan para resolverlo con recursos limitados. El catálogo de herramientas convierte ese plan en acciones concretas, y la mayoría se pueden aplicar con software libre. Lo que sigue es ejecutarlo y evaluarlo con el Enfoque de Marco Lógico.</p>
-
-    <h3 id="pf-refs">Referencias</h3>
-    <ul class="flujo" id="referencias-portafolio"></ul>
   </div>
 </section>
 
@@ -1138,7 +1034,10 @@ const EQUIPO = {
 /* Frase personal de la infografía B.4 (cada integrante debe escribir la suya) */
 const AUTOEVALUACION = '“Debo reforzar la escucha activa: suelo proponer la solución antes de que el usuario termine de explicar su problema, y Goleman me recuerda que la empatía va antes que la respuesta técnica.”';
 
-/* Portafolio digital: autores, fechas de publicación y reflexiones individuales.
+/* Portafolio digital: está en el sitio de Arquitectura del Computador. Peguen aquí su enlace. */
+const PORTAFOLIO_URL = 'https://vexxly.github.io/vexx-portfolio/';
+
+/* Datos de la versión anterior del portafolio (ya no se muestran en la página).
    foto: enlace a una imagen (si queda vacío se muestran las iniciales). */
 const AUTORES_PORTAFOLIO = [
   { nombre: 'Alfonzo Rojas', foto: '', rol: 'Página web, datos y diagnóstico de equipos',
@@ -1188,7 +1087,7 @@ const MODULOS = [
       { tipo: 'Manuscrito 1.2 de Paola Bellorin', url: '' },
       { tipo: 'Manuscrito 1.3, Elementos del Proyecto', url: '' },
       { tipo: 'Podcast de la sesión 2', url: '' },
-      { tipo: 'Portafolio digital (enlace a esta página, pestaña Portafolio digital)', url: '' } ] },
+      { tipo: 'Portafolio digital (portafolio de Arquitectura del Computador)', url: PORTAFOLIO_URL } ] },
   { titulo: 'Módulo 3. Enfoque de Marco Lógico (EML)', peso: 40,
     partes: [
       { nombre: 'Página web', peso: 8, enPagina: 'caso', url: '' },
@@ -1989,29 +1888,8 @@ tabla('t-elementos', ['Elemento', '¿Qué es?', '¿Cómo se aplica al caso de la
 document.getElementById('manuscrito-elementos').innerHTML = '<b>Manuscrito 1.3:</b> ' + enlace(MANUSCRITO_ELEMENTOS, 'Ver manuscrito');
 
 // Portafolio digital
-document.getElementById('pf-equipo').textContent = EQUIPO.nombre + ': ' + AUTORES_PORTAFOLIO.map(a => a.nombre).join(' y ');
-const iniciales = n => n.split(' ').map(x => x[0]).slice(0, 2).join('');
-document.getElementById('autores').innerHTML = AUTORES_PORTAFOLIO.map(a =>
-  '<div class="ficha autor">' + (a.foto ? '<img class="foto" src="' + a.foto + '" alt="Foto de ' + a.nombre + '">' : '<div class="foto" aria-hidden="true">' + iniciales(a.nombre) + '</div>') +
-  '<div><h4>' + a.nombre + '</h4><p class="rol">' + a.rol + '</p><p>' + a.presentacion + '</p></div></div>').join('');
-document.querySelectorAll('[data-fecha]').forEach(p => {
-  p.textContent = 'Actividad grupal. Publicada el ' + FECHAS_PORTAFOLIO[p.dataset.fecha] + '.';
-});
-document.getElementById('ig-grid').innerHTML = INFOGRAFIA.map(c =>
-  '<div class="ig-crit"><h5>' + c[0] + '</h5><ul>' + c[1].map(t =>
-    '<li' + (t[2] ? ' class="inf"' : '') + '><b>' + t[0] + (t[2] ? '<span class="tag-inf">Informática</span>' : '') + '</b>' + t[1] + '</li>').join('') + '</ul></div>').join('');
-document.getElementById('mapa-elementos').innerHTML = MAPA_ELEMENTOS.map(e =>
-  '<div class="nodo"><b>' + e[0] + '</b>' + e[1] + '<br><span class="conecta">Pesa en: ' + e[2] + '</span></div>').join('');
-document.getElementById('mapa-ciclo').innerHTML = MAPA_CICLO.map(c =>
-  '<li><div class="nodo"><b>' + c[0] + '</b>PMBOK</div><em>en un proyecto sociotecnológico</em><div class="nodo pst"><b>' + c[1] + '</b>Armao y Urbina</div></li>').join('');
-document.getElementById('ejemplos').innerHTML = EJEMPLOS.map(e =>
-  '<div class="ejemplo" style="--c:' + e.color + '"><span class="area">' + e.area + '</span><h4>' + e.nombre + '</h4><dl>' +
-  '<dt>Problema</dt><dd>' + e.problema + '</dd><dt>Solución tecnológica</dt><dd>' + e.solucion + '</dd>' +
-  '<dt>Beneficiados</dt><dd>' + e.beneficiados + '</dd><dt>Fuente</dt><dd>' + e.fuente + '</dd></dl></div>').join('');
-document.getElementById('reflexiones').innerHTML = Object.keys(REFLEXIONES).map(n =>
-  '<div class="reflex"><h4>' + n + '</h4><dl>' + REFLEXIONES[n].map((r, i) =>
-    '<dt>' + ACTIVIDADES_PORTAFOLIO[i] + '</dt><dd>' + oPend(r) + '</dd>').join('') + '</dl></div>').join('');
-document.getElementById('referencias-portafolio').innerHTML = REFERENCIAS_PORTAFOLIO.map(r => '<li>' + r + '</li>').join('');
+const pfEnlace = document.getElementById('pf-enlace');
+if (PORTAFOLIO_URL) pfEnlace.href = PORTAFOLIO_URL; else pfEnlace.replaceWith(Object.assign(document.createElement('em'), { textContent: 'Enlace pendiente' }));
 const pillOrigen = { 'Actual': 'p-crit', 'Futuro': 'p-medio' };
 tabla('t-catalogo', ['Problema identificado', 'Herramienta (video o URL)', 'Tipo de herramienta', '¿Cómo resuelve el problema?'],
   CATALOGO.map(c => [c[0] + '<span class="origen">' + pill(c[1], pillOrigen) + '</span>', externo(c[2], c[3]), c[4], c[5]]));
