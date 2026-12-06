@@ -1023,7 +1023,7 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
    ===================================================================== */
 
 /* Pestañas que todavía no se muestran (se activan quitándolas de esta lista). */
-const PESTANAS_OCULTAS = ['proyecto', 'portafolio', 'marco'];
+const PESTANAS_OCULTAS = [];
 
 /* Fotos de Wikimedia Commons (licencias libres). Se muestran con su crédito en el pie de página. */
 const FOTOS = {
@@ -2013,7 +2013,7 @@ document.getElementById('reflexiones').innerHTML = Object.keys(REFLEXIONES).map(
     '<dt>' + ACTIVIDADES_PORTAFOLIO[i] + '</dt><dd>' + oPend(r) + '</dd>').join('') + '</dl></div>').join('');
 document.getElementById('referencias-portafolio').innerHTML = REFERENCIAS_PORTAFOLIO.map(r => '<li>' + r + '</li>').join('');
 const pillOrigen = { 'Actual': 'p-crit', 'Futuro': 'p-medio' };
-tabla('t-catalogo', ['Problema identificado', 'Herramienta (URL)', 'Tipo de herramienta', '¿Cómo resuelve el problema?'],
+tabla('t-catalogo', ['Problema identificado', 'Herramienta (video o URL)', 'Tipo de herramienta', '¿Cómo resuelve el problema?'],
   CATALOGO.map(c => [c[0] + '<span class="origen">' + pill(c[1], pillOrigen) + '</span>', externo(c[2], c[3]), c[4], c[5]]));
 
 // Marco teórico
