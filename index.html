@@ -507,6 +507,7 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
     <div class="marca">Conexión <span>360</span></div>
     <nav class="vistas" aria-label="Secciones del sitio">
       <a href="#caso">Inicio</a>
+      <a href="#empresa">Empresa</a>
       <a href="#diagnostico">Diagnóstico</a>
       <a href="#habilidades">Habilidades técnicas y blandas</a>
       <a href="#soporte">Soporte técnico</a>
@@ -580,6 +581,16 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
       </div>
       <div class="ofrecemos" id="ofrecemos"></div>
     </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VISTA 1B · EMPRESA
+     ============================================================ -->
+<section class="vista" id="v-empresa" hidden>
+  <div class="wrap">
+    <h2>La empresa</h2>
+    <p class="entrada">Misión, visión, valores, estructura y sedes de la Fundación Rutas del Araguaney, y quiénes intervienen en sus decisiones.</p>
 
     <div class="mvv">
       <div class="ficha"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><div><h4>Misión</h4><p>Organizar planes vacacionales y recreacionales a bajo costo para estudiantes y para trabajadores y trabajadoras del sector público, con los recursos y servicios turísticos de cada región de Venezuela.</p></div></div>
@@ -2401,8 +2412,11 @@ document.getElementById('creditos').innerHTML = Object.keys(FOTOS).map(k =>
   '<li>' + FOTOS[k].uso + ': <a href="https://commons.wikimedia.org/wiki/File:' + nombreCommons(k) + '" target="_blank" rel="noopener">' + FOTOS[k].archivo + '</a>, Wikimedia Commons (autor y licencia en el enlace)</li>').join('');
 
 // Navegación entre secciones
-const VISTAS = ['caso', 'diagnostico', 'habilidades', 'soporte', 'proyecto', 'portafolio', 'marco', 'eml', 'entregas'];
+const VISTAS = ['caso', 'empresa', 'diagnostico', 'habilidades', 'soporte', 'proyecto', 'portafolio', 'marco', 'eml', 'entregas'];
 document.querySelectorAll('nav.vistas a').forEach(a => { if (PESTANAS_OCULTAS.includes(a.getAttribute('href').slice(1))) a.hidden = true; });
+document.querySelectorAll('main a[href^="#"]').forEach(a => {
+  if (PESTANAS_OCULTAS.includes(a.getAttribute('href').slice(1).split('/')[0])) a.replaceWith(document.createTextNode(a.textContent));
+});
 function mostrar() {
   const [h, ancla] = location.hash.replace('#', '').split('/');
   const actual = VISTAS.includes(h) && !PESTANAS_OCULTAS.includes(h) ? h : 'caso';
