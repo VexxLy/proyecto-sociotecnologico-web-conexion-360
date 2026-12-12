@@ -967,7 +967,7 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
 <section class="vista" id="v-eml" hidden>
   <div class="wrap">
     <h2>Marco Lógico (EML)</h2>
-    <p class="entrada">El proyecto de la Fundación ordenado con el Enfoque de Marco Lógico, en las fases que pide la coordinación del PNF: identificación, formulación y desarrollo tecnológico.</p>
+    <p class="entrada">El proyecto de la Fundación ordenado con el Enfoque de Marco Lógico, en las fases que pide la coordinación del PNF: identificación, formulación y desarrollo tecnológico. Sigue la metodología de la CEPAL (Ortegón et al., 2005): primero se identifica el problema y se elige la alternativa; después se planifica con la Matriz de Marco Lógico.</p>
     <div class="indice" aria-label="Ir a">
       <button data-ir="e1">Diagnóstico comunitario</button><button data-ir="e2">Involucrados</button><button data-ir="e3">Problema</button>
       <button data-ir="e4">Árbol de problemas</button><button data-ir="e5">Árbol de objetivos</button><button data-ir="e6">Justificación</button>
@@ -986,6 +986,9 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
 
     <h3 id="e2">Análisis de involucrados</h3>
     <div id="t-involucrados"></div>
+    <h4>Posición, fuerza e intensidad</h4>
+    <p>La posición dice si el actor apoya o se opone; la fuerza, cuánto poder tiene para afectar el proyecto; y la intensidad, cuánto le importa.</p>
+    <div id="t-posicion"></div>
     <h4>Jerarquización de las necesidades</h4>
     <p>Se ordenaron según cuántas personas afecta cada necesidad y qué tan urgente es. La necesidad seleccionada es la primera, porque las demás dependen de ella.</p>
     <div id="t-necesidades"></div>
@@ -1014,6 +1017,9 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
     <p>Puntaje de 1 (malo) a 5 (bueno) en cada criterio. En costo y tiempo, 5 significa más barato o más rápido.</p>
     <div id="t-alternativas"></div>
     <div class="nota" id="eml-eleccion"></div>
+    <h4>Estructura analítica del proyecto (EAP)</h4>
+    <p>Es la alternativa elegida en cuatro niveles. Se lee de abajo hacia arriba y da la columna de resumen narrativo de la MML.</p>
+    <div class="arbol" id="eap"></div>
 
     <h3 id="e8">Matriz FODA y estrategias</h3>
     <div class="foda" id="foda"></div>
@@ -1024,8 +1030,15 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
     <h3 id="e9">Matriz de Marco Lógico (MML)</h3>
     <p>Resume el proyecto en una tabla: qué se busca, cómo se mide, dónde se comprueba y qué tiene que pasar afuera para que funcione.</p>
     <div id="t-mml"></div>
+    <h4>Validación de la matriz</h4>
+    <div class="rejilla" id="eml-logicas"></div>
+    <h4>Análisis de supuestos</h4>
+    <p>Un factor externo entra como supuesto si el proyecto no lo controla, es importante para el éxito y su probabilidad de fallar no es despreciable. Cada uno tiene una acción que sube su probabilidad de cumplirse.</p>
+    <div id="t-supuestos"></div>
     <h4>Criterios de evaluación</h4>
     <div id="t-criterios"></div>
+    <h4>Seguimiento y evaluación</h4>
+    <div id="t-seguimiento"></div>
 
     <h3 id="e10">Fundamentos teóricos y legales</h3>
     <div id="t-teoricos"></div>
@@ -1899,6 +1912,16 @@ const INVOLUCRADOS = [
   ['Alfonzo Rojas, estudiante de la UNETI (Conexión 360)', 'Aplicar lo aprendido en un caso real de soporte', 'Necesita datos y acceso para el diagnóstico', 'Tiempo, formación y herramientas libres', 'Diagnostica, formula el proyecto y documenta']
 ];
 
+const POSICION = [
+  ['Presidencia de la Fundación', 'A favor', 'Alta', 'Media', 'Reporte semanal de una página para mantener su apoyo'],
+  ['Departamento de Tecnología', 'A favor', 'Alta', 'Alta', 'Lidera la ejecución'],
+  ['Trabajadores de las cuatro sedes', 'A favor, con reservas: algunos no quieren perder los permisos de administrador', 'Media', 'Alta', 'Explicar la norma de cambios antes de aplicarla'],
+  ['Enlaces locales', 'A favor', 'Baja', 'Alta', 'Capacitación y guías paso a paso'],
+  ['Empresa privada aliada', 'A favor', 'Alta: de ella dependen los 14 equipos', 'Baja', 'Fechas de entrega por lotes y un contacto responsable'],
+  ['Beneficiarios de los planes', 'Indiferente', 'Baja', 'Baja', 'Se les informa de las mejoras en la atención'],
+  ['Estudiante de la UNETI', 'A favor', 'Baja', 'Alta', 'Diagnostica y documenta']
+];
+
 const NECESIDADES = [
   ['1', 'Equipos que funcionen y un soporte organizado que los mantenga así', 'Las cuatro sedes', 'Alta', 'Seleccionada'],
   ['2', 'Saber dónde está cada equipo y quién lo usa', 'Las cuatro sedes', 'Alta', 'Incluida en la seleccionada'],
@@ -1994,20 +2017,52 @@ const CAUSA_EFECTO = [
 ];
 
 const MML = [
-  ['<b>Fin</b><br>Contribuir a que la Fundación preste sus planes de turismo social sin interrupciones en sus cuatro sedes.', 'Usuarios satisfechos: de 40 % a 85 % en 6 meses', 'Encuestas de satisfacción de GLPI', 'La Fundación mantiene sus planes y su presupuesto operativo'],
-  ['<b>Propósito</b><br>Los equipos de las cuatro sedes se mantienen operativos con un soporte técnico organizado.', 'Equipos obsoletos o con fallas: de 45 % a 10 % o menos; paralización de sede: 2 horas o menos al mes', 'Inventario y tickets críticos de GLPI', 'La empresa entrega los 14 equipos en las fechas acordadas'],
-  ['<b>C1.</b> Inventario actualizado y cambios controlados', '100 % de los equipos en GLPI en 3 meses; 0 cambios no autorizados desde el mes 2', 'Reporte de inventario de GLPI y registro de cambios', 'Los usuarios aceptan trabajar con cuentas estándar'],
-  ['<b>C2.</b> Equipos renovados', '14 reemplazados, 4 reparados y 8 repotenciados en 12 semanas', 'Actas de entrega firmadas', 'Hay repuestos disponibles en el mercado'],
-  ['<b>C3.</b> Mesa de ayuda con SLA', '95 % de las solicitudes como ticket en 2 meses; 85 % resueltas dentro del SLA en 6 meses', 'Reportes de tiempos de GLPI', 'Las sedes mantienen el servicio de Internet'],
-  ['<b>C4.</b> Enlaces locales capacitados', '3 de 3 sucursales con enlace en 4 meses; 70 % de casos resueltos en el primer contacto', 'Hoja de capacitación y reportes de GLPI', 'Cada sucursal designa un trabajador con tiempo para el rol'],
-  ['<b>Actividades</b><br>1.1 Etiquetar e inventariar los equipos · 1.2 Instalar GLPI Agent · 2.1 Recibir y revisar los equipos del convenio · 2.2 Preparar la imagen estándar · 2.3 Respaldar datos y entregar con acta · 3.1 Instalar GLPI y RustDesk · 3.2 Publicar el SLA · 4.1 Capacitar a los enlaces · 4.2 Publicar las guías', 'Presupuesto de la Fundación: ver presupuesto estimado; cronograma de 12 semanas', 'Diagrama de Gantt y facturas de repuestos', 'La Presidencia aprueba el presupuesto a tiempo']
+  ['<b>Fin</b><br>Contribuir a que la Fundación preste sus planes de turismo social sin interrupciones en sus cuatro sedes.', 'Usuarios satisfechos: de 40 % a 85 % en 6 meses', 'Encuestas de satisfacción de GLPI', 'La Fundación mantiene sus planes y su presupuesto operativo los próximos 12 meses'],
+  ['<b>Propósito</b><br>Los equipos de las cuatro sedes se mantienen operativos con un soporte técnico organizado.', 'Equipos obsoletos o con fallas: de 45 % a 10 % o menos; paralización de sede: 2 horas o menos al mes', 'Inventario y tickets críticos de GLPI', 'La empresa entrega los 14 equipos en dos lotes antes de la semana 4'],
+  ['<b>C1.</b> Inventario actualizado y cambios controlados', '100 % de los equipos en GLPI en 3 meses; 0 cambios no autorizados desde el mes 2', 'Reporte de inventario de GLPI y registro de cambios', 'Al menos 90 % de los usuarios acepta trabajar con cuenta estándar desde el mes 2'],
+  ['<b>C2.</b> Equipos renovados', '14 reemplazados, 4 reparados y 8 repotenciados en 12 semanas', 'Actas de entrega firmadas', 'Los repuestos se consiguen en menos de 2 semanas'],
+  ['<b>C3.</b> Mesa de ayuda con SLA', '95 % de las solicitudes como ticket en 2 meses; 85 % resueltas dentro del SLA en 6 meses', 'Reportes de tiempos de GLPI', 'Las sedes tienen Internet al menos 95 % del horario laboral'],
+  ['<b>C4.</b> Enlaces locales capacitados', '3 de 3 sucursales con enlace en 4 meses; 70 % de casos resueltos en el primer contacto', 'Hoja de capacitación y reportes de GLPI', 'Cada sucursal designa un trabajador con al menos 4 horas semanales para el rol'],
+  ['<b>Actividades</b><br>1.1 Etiquetar e inventariar los equipos · 1.2 Instalar GLPI Agent · 1.3 Publicar la norma de cambios · 2.1 Recibir y revisar los equipos del convenio · 2.2 Preparar la imagen estándar · 2.3 Reparar y repotenciar · 2.4 Respaldar datos y entregar con acta · 3.1 Instalar GLPI y RustDesk · 3.2 Publicar el SLA · 4.1 Capacitar a los enlaces · 4.2 Publicar las guías', 'Presupuesto de la Fundación por componente: C1 $0 · C2 $860 · C3 $420 · C4 $30 (total $1.310), más $6.300 en equipos del convenio; cronograma de 12 semanas', 'Diagrama de Gantt y facturas de repuestos', 'La Presidencia aprueba los $1.310 antes de la semana 1']
 ];
 
 const CRITERIOS_EVAL = [
   ['Eficacia', '¿Se cumplieron las metas de cada componente?', 'Indicadores de la MML al cierre y a los 6 meses'],
   ['Eficiencia', '¿Se gastó lo previsto y en el tiempo previsto?', 'Presupuesto ejecutado frente al estimado; avance del Gantt'],
   ['Pertinencia', '¿Resolvió la necesidad seleccionada?', 'Encuestas a los trabajadores de las cuatro sedes'],
-  ['Sostenibilidad', '¿El soporte sigue funcionando sin el equipo del proyecto?', 'Tickets y reportes de GLPI tres meses después del cierre']
+  ['Sostenibilidad', '¿El soporte sigue funcionando sin el equipo del proyecto?', 'Tickets y reportes de GLPI tres meses después del cierre'],
+  ['Impacto', '¿Mejoró la atención a quienes viajan con la Fundación?', 'Satisfacción de los usuarios (de 40 % a 85 %) y tiempo de inscripción']
+];
+
+const EAP = {
+  fin: 'Contribuir a que la Fundación preste sus planes sin interrupciones en las cuatro sedes',
+  proposito: 'Los equipos de las cuatro sedes se mantienen operativos con un soporte técnico organizado',
+  componentes: [
+    ['C1. Inventario y cambios controlados', '1.1 Etiquetar e inventariar los 40 equipos<br>1.2 Instalar GLPI Agent<br>1.3 Publicar la norma de cambios'],
+    ['C2. Equipos renovados', '2.1 Recibir y revisar los 14 equipos<br>2.2 Preparar la imagen estándar<br>2.3 Reparar 4 y repotenciar 8<br>2.4 Respaldar datos y entregar con acta'],
+    ['C3. Mesa de ayuda con SLA', '3.1 Instalar GLPI y RustDesk<br>3.2 Publicar el SLA'],
+    ['C4. Enlaces locales capacitados', '4.1 Capacitar a los enlaces<br>4.2 Publicar las guías']
+  ]
+};
+
+const LOGICAS = [
+  ['Lógica vertical (de abajo hacia arriba)', 'Si se hacen las actividades y la Presidencia aprueba el presupuesto, se logran los cuatro componentes. Si se logran y la empresa entrega a tiempo, los equipos se mantienen operativos. Si eso pasa y la Fundación mantiene sus planes, el proyecto contribuye al fin.'],
+  ['Lógica horizontal (de izquierda a derecha)', 'Cada nivel tiene su propio indicador, con cantidad, calidad y tiempo, y una fuente de datos que ya existe o que crea el proyecto: GLPI, actas o encuestas. El indicador del propósito mide el resultado de tener los componentes funcionando, no los repite.']
+];
+
+const SUPUESTOS = [
+  ['La empresa se retrasa con los equipos', 'Institucional', 'Media', 'Supuesto del propósito', 'Fechas por lotes en el convenio'],
+  ['Los usuarios rechazan las cuentas estándar', 'Social', 'Media', 'Supuesto de C1', 'Explicar la norma antes de aplicarla'],
+  ['Faltan repuestos en el mercado', 'Financiero', 'Baja', 'Supuesto de C2', 'Pedirlos en la semana 3, antes de abrir los equipos'],
+  ['Cortes de luz o de Internet en las sedes', 'Ambiental y técnico', 'Media', 'Supuesto de C3', 'Equipo de respaldo por sede'],
+  ['La sucursal no tiene quién sea enlace', 'Institucional', 'Baja', 'Supuesto de C4', 'Pedir el nombre a la sucursal en la semana 1']
+];
+
+const SEGUIMIENTO = [
+  ['Ex ante', 'Antes de empezar (hecha)', 'Matriz de alternativas, factibilidad y presupuesto'],
+  ['Intermedia (formativa)', 'Semana 6', 'Avance de actividades y componentes frente al plan, con la escala muy satisfactorio, satisfactorio, insatisfactorio y muy insatisfactorio, y el estado de los supuestos'],
+  ['Final', 'Semana 12', 'Metas de los componentes y primeras mediciones del propósito'],
+  ['Ex post', '6 meses después', 'Indicadores del fin y del propósito, y si el soporte se sostiene solo']
 ];
 
 const TEORICOS = [
@@ -2452,6 +2507,7 @@ tabla('t-eml-sedes', ['Sede', 'Descripción', 'Equipos', 'Obsoletos o con fallas
   ORDEN_SEDES.map(s => [s, DESC_SEDE[s], cuantos(e => e.sede === s), cuantos(e => e.sede === s && malo(e)), s === 'Caracas' ? 'Presencial' : 'Remoto']));
 document.getElementById('eml-contexto').innerHTML = EML_CONTEXTO.map(c => '<div class="ficha"><h4>' + c[0] + '</h4><p>' + c[1] + '</p></div>').join('');
 tabla('t-involucrados', ['Actor', 'Intereses y expectativas', 'Problemas que percibe', 'Recursos y mandatos', 'Cómo se involucra en la solución'], INVOLUCRADOS);
+tabla('t-posicion', ['Actor', 'Posición', 'Fuerza', 'Intensidad', 'Cómo se maneja'], POSICION);
 tabla('t-necesidades', ['Orden', 'Necesidad', 'A quién afecta', 'Urgencia', 'Selección'], NECESIDADES);
 document.getElementById('eml-problema').innerHTML = '<p>En la Fundación Rutas del Araguaney, ' + cuantos(malo) + ' de sus ' + EQUIPOS.length +
   ' computadoras están obsoletas o fallan de forma recurrente, no hay un inventario que diga dónde está cada equipo y las fallas se atienden por teléfono, sin registro ni prioridades. ' +
@@ -2482,6 +2538,11 @@ document.querySelectorAll('#t-alternativas tbody tr')[ALTERNATIVA_ELEGIDA].class
 document.getElementById('eml-eleccion').innerHTML = '<p><b>Solución seleccionada: alternativa C.</b> Es la única que resuelve las cinco causas del árbol de problemas sin pedir presupuesto para contratar. ' +
   'Aprovecha los 14 equipos del convenio, usa software libre y deja apoyo en cada sucursal. La alternativa A tiene el mismo impacto, pero la Fundación no tiene el presupuesto.</p>';
 
+document.getElementById('eap').innerHTML =
+  '<div class="rotulo">Fin</div><div class="caja fin">' + EAP.fin + '</div>' + flechas(1) +
+  '<div class="rotulo">Propósito</div><div class="caja centro-a">' + EAP.proposito + '</div>' + flechas(4) +
+  '<div class="rotulo">Componentes y sus actividades</div><div class="nivel">' + cajas(EAP.componentes, 'medio') + '</div>';
+
 const listaE = xs => '<ul>' + xs.map(x => '<li>' + x + '</li>').join('') + '</ul>';
 document.getElementById('foda').innerHTML =
   '<div class="f"><h4>Fortalezas</h4>' + listaE(FODA.f) + '</div><div class="o"><h4>Oportunidades</h4>' + listaE(FODA.o) + '</div>' +
@@ -2489,7 +2550,10 @@ document.getElementById('foda').innerHTML =
 tabla('t-estrategias', ['Estrategia', 'Qué se hace'], ESTRATEGIAS);
 tabla('t-causa-efecto', ['Causa', 'Efecto', 'Acción de solución', 'Componente de la MML'], CAUSA_EFECTO);
 tabla('t-mml', ['Resumen narrativo', 'Indicadores', 'Medios de verificación', 'Supuestos'], MML);
+document.getElementById('eml-logicas').innerHTML = LOGICAS.map(l => '<div class="ficha"><h4>' + l[0] + '</h4><p>' + l[1] + '</p></div>').join('');
+tabla('t-supuestos', ['Factor de riesgo', 'Tipo', 'Probabilidad de que ocurra', 'Dónde queda', 'Acción del proyecto'], SUPUESTOS);
 tabla('t-criterios', ['Criterio', 'Pregunta', 'Cómo se mide'], CRITERIOS_EVAL);
+tabla('t-seguimiento', ['Evaluación', 'Cuándo', 'Qué se revisa'], SEGUIMIENTO);
 tabla('t-teoricos', ['Fundamento teórico', 'Autor o fuente', 'Qué aporta al proyecto'], TEORICOS);
 tabla('t-legales', ['Base legal', 'Qué establece', 'Vinculación con el proyecto'], LEGALES);
 document.getElementById('eml-factibilidad').innerHTML = FACTIBILIDAD.map(f => '<div class="ficha"><h4>Factibilidad ' + f[0].toLowerCase() + '</h4><p>' + f[1] + '</p></div>').join('');
